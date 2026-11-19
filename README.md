@@ -1,5 +1,11 @@
 # Efficient LLM Routing Between Small and Large Models
 
+## Development profiling (Sirun)
+
+See [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md) for the proposed shared
+measurement contract and `benchmark.py` usage. This adds three-pass profiling
+and optional W&B logging; formal MMLU evaluation integration is still pending.
+
 Router Design & Integration (Dingwen Zhang), integrated with Chenyan Zhao's
 tracked team model notebook from origin/main commit `0f7eb4f`.
 
