@@ -218,3 +218,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local reference inputs and generated smoke outputs (keep on disk)
+/artifacts/chenyan/
+/smoke_results/
+/runs/
+
+# Local OS files, model downloads and runtime caches
+.DS_Store
+/hf_cache/
+/huggingface/
+/.huggingface/
+/weights/
+/models/
+*.safetensors
+pytorch_model*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Local development instructions and tool state
+/.codex/
+/.agents/
+/AGENTS.md
+/CLAUDE.md
+/CODEX.md
+
+# Local upload/download archives
+/t4_smoke_*.zip
+/hpml-router-colab*.zip
