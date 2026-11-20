@@ -2,8 +2,8 @@
 
 ## Status and ownership
 
-The shared evaluation interface is now integrated; GPU validation of this
-integration is pending. Existing GPU results remain development checks.
+The shared evaluation interface is now integrated and has passed GPU checks
+on 20 training questions with both models. Results remain development checks.
 Mingyang owns the 500/200/500 split and shared prompt/parser/evaluator.
 Sirun owns timing, memory, aggregation and tracking. Chenyan runs the formal
 baselines using the accepted shared protocol. Dingwen integrates routers later.
