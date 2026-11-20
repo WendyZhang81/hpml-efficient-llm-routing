@@ -50,7 +50,51 @@ The original downloaded ZIP should also be retained by the experiment owner.
 
 ## Remaining work
 
-1. Integrate Mingyang's official splits and shared prompt/parser/evaluator.
+1. Shared evaluation integration is validated below; obtain team protocol review
+   and hand off the agreed baseline runs to Chenyan.
 2. Validate both-resident controls and router timing when routing is integrated.
 3. Resolve W&B registration/team access and verify online synchronization.
 4. Freeze the agreed protocol and environment before Chenyan's formal baselines.
+
+## Shared MMLU evaluation integration
+
+Code from commit 0a0a587 was checked on the first 20 items of mmlu_train.json.
+No validation or held-out test examples were used in this integration check.
+Both models used the same dataset hash and software versions listed above,
+10 warm-ups and three passes, with W&B offline tracking.
+
+| Run | Mean latency (ms) | Across-pass SD (ms) | Requests/s | Correct | Parse rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| small_mmlu_check_002 | 70.1866 | 1.4920 | 14.2520 | 10/20 | 100% |
+| large_mmlu_check_001 | 107.8248 | 0.9698 | 9.2748 | 13/20 | 100% |
+
+The downloaded training subset matches the repository's first 20 train items.
+Source hashes match after newline normalization. Every saved evaluation report
+was reproduced with evaluate_accuracy, and every pass's profiling statistics
+were recalculated from request logs. Both manifests show completed and logged.
+The earlier small_mmlu_check_001 used Transformers 5.22.1 / Accelerate 1.15.0
+and is excluded from this validated pair.
+
+Archive SHA256:
+`4caae9f8b595e5856b39f91cc816a0222c68aa7902d339d3289f34a617994032`
+
+Raw checked files are under ignored runs/mmlu_integration_verified/.
+The 20-item check does not establish formal baseline accuracy or performance.
+
+### Handoff to Chenyan
+
+Install requirements-profiling.txt before running in a fresh Colab GPU runtime.
+Verify Transformers 4.57.6 and Accelerate 1.12.0 in each manifest. Use the agreed
+question file, identical hardware and a new output directory for each run:
+
+```bash
+python benchmark.py --model small --questions data/mmlu_validation.json --output runs/small_validation_001 --wandb-mode offline
+python benchmark.py --model large --questions data/mmlu_validation.json --output runs/large_validation_001 --wandb-mode offline
+```
+
+These commands use validation for pre-final baseline comparison. Coordinate
+ownership so this is not repeated independently by Sirun. Leave held-out test
+until the team freezes routing thresholds and final comparison settings.
+The manifest's formal_benchmark flag remains false; agree on formal run labeling
+and protocol before presenting results as final. Preserve manifests, all three
+request logs, evaluation reports, repetition summaries and W&B offline files.
