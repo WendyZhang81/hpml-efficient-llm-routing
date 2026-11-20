@@ -5,6 +5,8 @@
 See [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md) for the proposed shared
 measurement contract and `benchmark.py` usage. This adds three-pass profiling
 and optional W&B logging; formal MMLU evaluation integration is still pending.
+See [PROFILING_VALIDATION.md](PROFILING_VALIDATION.md) for the checked Colab T4
+development runs and remaining integration work.
 
 Router Design & Integration (Dingwen Zhang), integrated with Chenyan Zhao's
 tracked team model notebook from origin/main commit `0f7eb4f`.
