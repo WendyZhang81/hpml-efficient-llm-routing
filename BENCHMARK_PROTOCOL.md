@@ -2,16 +2,27 @@
 
 ## Status and ownership
 
-This harness is ready for integration review, not a formal MMLU result.
+The shared evaluation interface is now integrated; GPU validation of this
+integration is pending. Existing GPU results remain development checks.
 Mingyang owns the 500/200/500 split and shared prompt/parser/evaluator.
 Sirun owns timing, memory, aggregation and tracking. Chenyan runs the formal
 baselines using the accepted shared protocol. Dingwen integrates routers later.
 No final test or threshold selection is performed here.
 
 The existing notebook remains the model implementation; model_api is reused.
-The provisional parser is routing.parse_answer. All runs currently carry
+The benchmark imports build_prompt, parse_answer and evaluate_accuracy from
+evaluation.py. The shared prompt is the same function used inside the official
+generator; this identity is checked before running. Each pass saves an
+evaluation_repN.json with accuracy, parse rate and per-subject results.
+All runs currently carry
 formal_benchmark=false, even with a custom question file. Formal mode must wait
-for shared evaluation integration; do not relabel provisional results.
+for completion of integration validation and protocol review; do not relabel
+previous smoke results.
+
+For the next GPU check, create a small JSON subset from mmlu_train.json and pass
+it with --questions. Do not use held-out test data for integration debugging.
+The old provisional_accuracy metric is retained for compatibility; accuracy
+and parse_rate now come from the shared evaluator.
 
 ## Measurement contract
 

@@ -12,7 +12,7 @@ from time import perf_counter
 
 from model_api import (MODEL_IDS, GENERATION_SETTINGS, SYSTEM_PROMPT, TEST_QUESTIONS,
                        NOTEBOOK_SHA256, load_model, generate_answer, format_question)
-from routing import parse_answer
+from evaluation import build_prompt, parse_answer, evaluate_accuracy
 
 
 def percentile(values, q):
@@ -74,7 +74,7 @@ def validate(questions):
         ids.add(item["id"])
         if item.get("correct_answer") not in {"A", "B", "C", "D"}:
             raise ValueError("correct_answer must be A-D")
-        format_question(item)
+        build_prompt(item)
 
 
 def write_json(path, value):
@@ -108,10 +108,15 @@ def main():
         questions = json.loads(args.questions.read_text(encoding="utf-8"))
     else:
         questions = TEST_QUESTIONS
+    # Manual smoke questions do not carry a subject field.
+    if not args.questions:
+        questions = [dict(item, subject="smoke") for item in questions]
     validate(questions)
+    if build_prompt is not format_question:
+        raise RuntimeError("Benchmark and model must use the same prompt builder")
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = {"status": "running", "formal_benchmark": False,
-                "evaluation_status": "provisional; awaiting Mingyang shared prompt/parser/evaluator",
+                "evaluation_status": "shared evaluation integrated; development run",
                 "protocol": "sirun-development-v1", "model": args.model,
                 "model_ids": MODEL_IDS, "residency": args.residency,
                 "dtype": "float16", "batch_size": 1, "seed": args.seed,
@@ -123,7 +128,7 @@ def main():
                 "question_count": len(questions), "git_commit": git_output("rev-parse", "HEAD"),
                 "git_status": git_output("status", "--porcelain"),
                 "source_sha256": {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                                  for name in ("benchmark.py", "model_api.py", "routing.py")},
+                                  for name in ("benchmark.py", "model_api.py", "routing.py", "evaluation.py")},
                 "hardware": {}, "software": {"python": platform.python_version(), "platform": platform.platform()},
                 "wandb_mode": args.wandb_mode}
     manifest_path = args.output / "manifest.json"
@@ -183,10 +188,14 @@ def main():
                 record = measure(item, generate, sync)
                 records.append(record)
             metrics = summarize(records)
+            accuracy_report = evaluate_accuracy(questions, records)
+            metrics["accuracy"] = accuracy_report["accuracy"]
+            metrics["parse_rate"] = accuracy_report["parse_rate"]
             metrics.update(repetition=repetition,
                            peak_allocated_bytes=torch.cuda.max_memory_allocated(0),
                            peak_reserved_bytes=torch.cuda.max_memory_reserved(0))
             repetitions.append(metrics)
+            write_json(args.output / f"evaluation_rep{repetition}.json", accuracy_report)
             # Save after each pass so file writing is outside the timing.
             with (args.output / f"requests_rep{repetition}.jsonl").open("w", encoding="utf-8") as file:
                 for record in records:
@@ -194,7 +203,8 @@ def main():
             write_json(args.output / "repetitions.json", repetitions)
         summary = {}
         for name in ("latency_mean_ms", "latency_p50_ms", "latency_p95_ms", "requests_per_second",
-                     "output_tokens_per_second", "peak_allocated_bytes", "peak_reserved_bytes", "provisional_accuracy"):
+                     "output_tokens_per_second", "peak_allocated_bytes", "peak_reserved_bytes", "provisional_accuracy",
+                     "accuracy", "parse_rate"):
             values = [r[name] for r in repetitions]
             summary[name + "_mean"] = statistics.mean(values)
             summary[name + "_std"] = statistics.stdev(values)
