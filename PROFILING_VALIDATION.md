@@ -52,7 +52,8 @@ The original downloaded ZIP should also be retained by the experiment owner.
 
 1. Shared evaluation integration is validated below; obtain team protocol review
    and hand off the agreed baseline runs to Chenyan.
-2. Validate both-resident controls and router timing when routing is integrated.
+2. Both-resident fixed-model checks are validated below; router timing remains
+   pending routing integration.
 3. Resolve W&B registration/team access and verify online synchronization.
 4. Freeze the agreed protocol and environment before Chenyan's formal baselines.
 
@@ -98,3 +99,31 @@ until the team freezes routing thresholds and final comparison settings.
 The manifest's formal_benchmark flag remains false; agree on formal run labeling
 and protocol before presenting results as final. Preserve manifests, all three
 request logs, evaluation reports, repetition summaries and W&B offline files.
+
+## Both models resident: fixed-model controls
+
+Both FP16 models remained loaded on the T4, with ten warm-up requests per
+loaded model. Each control used the same 20 training questions and three passes.
+These are development checks, not final router comparison measurements.
+
+| Run | Mean latency (ms) | Across-pass SD (ms) | Requests/s | Peak allocated (bytes) | Correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| small_both_mmlu_check_001 | 80.2008 | 9.6325 | 12.5948 | 9316755456 | 10/20 |
+| large_both_mmlu_check_001 | 106.1921 | 0.1022 | 9.4169 | 9329788928 | 13/20 |
+
+Both controls completed without OOM and had 100% parse rate. Reserved memory
+peaked at 9447669760 bytes in both runs. The small-model run varied substantially
+across passes; these observations do not establish a residency-induced slowdown.
+
+The downloaded manifests confirm both models loaded, matching software versions,
+ten warm-ups, three repetitions and successful offline logging. Source hashes,
+training subset, per-pass metrics and evaluation reports were checked. Raw model
+outputs matched the corresponding single-residency runs on every measured pass.
+No router was invoked in these controls; routing overhead remains unvalidated.
+
+Archive SHA256:
+`0317c82b819ed60571f3282da81608bfb1ce6321e60b1afba463ab25d8cf2d4a`
+
+Raw checked files are under ignored runs/both_resident_verified/.
+After Dingwen integrates routing, use the same residency and data for routed
+and fixed-model comparisons, including feature extraction and routing in E2E.
