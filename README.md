@@ -55,7 +55,8 @@ python3 gpu_smoke.py --output smoke_results/t4_smoke_001
 ```
 
 Only the second command needs a CUDA runtime and model downloads. The local
-integration is covered by 29 CPU tests, no skips.
+Stage 1 originally passed 29 CPU tests, no skips; the current full suite also
+includes shared evaluation and the new learned-router tests.
 
 A real Google Colab Tesla T4 smoke run passed with both FP16 models resident,
 each loaded once, one model call per request, both branches of both routers
@@ -113,3 +114,12 @@ No learned router, formal split, accuracy aggregate, speedup or plot was added.
 Stage 1 integration and T4 smoke validation are complete. Await Mingyang's
 official split/evaluation interface and Sirun's profiling protocol. No next-stage
 experiments are part of this closeout.
+
+## Dingwen Stage 2: learned routing code
+
+[LEARNED_ROUTER.md](LEARNED_ROUTER.md) documents the TRAIN-only label generator,
+TF-IDF + Logistic Regression router, provenance checks and persistence. Install
+`requirements-learned.txt` before running the expanded CPU suite. The existing
+routed CLI supports `--router learned --router-artifact PATH` without a second
+inference pipeline. No real labels, final threshold, held-out scoring or formal
+performance results have been produced by this code change.

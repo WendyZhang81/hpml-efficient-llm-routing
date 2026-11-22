@@ -247,3 +247,6 @@ pytorch_model*.bin
 # Local upload/download archives
 /t4_smoke_*.zip
 /hpml-router-colab*.zip
+
+# Local learned-router artifacts (labels should be written under ignored runs/)
+*.joblib

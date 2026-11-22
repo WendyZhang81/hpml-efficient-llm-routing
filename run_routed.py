@@ -13,7 +13,8 @@ from routing import RandomRouter, PromptLengthRouter, RoutedPipeline
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--router", choices=["random", "length"], required=True)
+    cli.add_argument("--router", choices=["random", "length", "learned"], required=True)
+    cli.add_argument("--router-artifact", type=Path, help="Trained local LearnedRouter artifact")
     cli.add_argument("--small-probability", type=float, default=0.5)
     cli.add_argument("--threshold", type=float)
     cli.add_argument("--seed", type=int, default=42)
@@ -22,8 +23,16 @@ def main():
     args = cli.parse_args()
     if args.router == "length" and args.threshold is None:
         cli.error("--threshold is required for length routing")
-    router = (RandomRouter(args.small_probability, args.seed) if args.router == "random"
-              else PromptLengthRouter(args.threshold))
+    if args.router == "learned":
+        if args.router_artifact is None:
+            cli.error("--router-artifact is required for learned routing")
+        if args.threshold is not None:
+            cli.error("Learned threshold comes from its artifact; no override or sweep here")
+        from learned_router import LearnedRouter
+        router = LearnedRouter.load(args.router_artifact)
+    else:
+        router = (RandomRouter(args.small_probability, args.seed) if args.router == "random"
+                  else PromptLengthRouter(args.threshold))
     questions = json.loads(args.questions.read_text()) if args.questions else TEST_QUESTIONS
     ids = set()
     for item in questions:
@@ -56,7 +65,9 @@ def main():
         "model_source": NOTEBOOK_PATH.name, "model_source_sha256": NOTEBOOK_SHA256,
         "generation_settings": GENERATION_SETTINGS, "system_prompt": SYSTEM_PROMPT,
         "dtype": "float16", "batch_size": 1, "model_loading_ms": loading_ms,
-        "router": args.router, "threshold": args.threshold,
+        "router": args.router, "threshold": getattr(router, "threshold", args.threshold),
+        "router_artifact": str(args.router_artifact) if args.router_artifact else None,
+        "router_training_metadata": getattr(router, "training_metadata", None),
         "small_probability": args.small_probability, "seed": args.seed,
         "dataset": str(args.questions) if args.questions else "manual_smoke_test",
         "question_count": len(questions), "warmup_requests": 0, "repetitions": 1,
