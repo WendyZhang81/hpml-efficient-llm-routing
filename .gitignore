@@ -223,6 +223,7 @@ __marimo__/
 /artifacts/chenyan/
 /smoke_results/
 /runs/
+/wandb/
 
 # Local OS files, model downloads and runtime caches
 .DS_Store
