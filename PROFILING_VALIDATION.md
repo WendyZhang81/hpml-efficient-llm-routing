@@ -127,3 +127,31 @@ Archive SHA256:
 Raw checked files are under ignored runs/both_resident_verified/.
 After Dingwen integrates routing, use the same residency and data for routed
 and fixed-model comparisons, including feature extraction and routing in E2E.
+
+## Routed profiling integration
+
+Commit cf1caeb was exercised on the same first 20 TRAIN questions with both
+models resident. Settings and software match the preceding validated runs.
+Each model received ten generation warm-ups, router features received ten
+separate warm-ups, and three measured passes used a fresh seeded router each.
+
+| Router | Mean E2E (ms) | Across-pass SD (ms) | Small fraction | Accuracy | Parse rate | Mean router time (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random (p=0.5, seed=42) | 89.3255 | 7.2400 | 55% | 55% | 100% | 0.001840 |
+| PromptLength (40 words) | 92.0243 | 1.5251 | 45% | 50% | 100% | 0.011749 |
+
+Both routes were exercised in each run. All selected models, scores and metadata
+were reproduced from the saved prompts and router configuration. Each pass's
+profiling metrics and shared evaluation report were checked against request
+logs. Source hashes match after newline normalization. Both manifests report
+completed and logged, with Transformers 4.57.6, Accelerate 1.12.0 and W&B 0.28.1.
+
+Archive SHA256:
+`f7a5fb16b8bcb712591c374edc49ce8cfec2740b03063cd741266caeba147152`
+
+Raw records are under ignored runs/routed_profiling_verified/.
+These checks validate integration, not final policy performance. The random
+probability is not matched to a learned policy, and the length threshold was
+not selected on validation. Learned-artifact GPU validation and final comparisons
+remain pending. Dingwen can use benchmark.py --router learned with his trusted
+artifact once generated; install both profiling and learned dependency files.

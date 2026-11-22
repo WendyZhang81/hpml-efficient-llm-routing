@@ -1,8 +1,30 @@
 import unittest
-from benchmark import measure, summarize, validate
+from benchmark import measure, summarize, validate, routed_generate
+from routing import RandomRouter
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_routed_request_calls_only_selected_model(self):
+        calls = []
+        def generator(key):
+            def generate(item):
+                calls.append(key)
+                return {"raw_answer": "A", "input_tokens": 5, "output_tokens": 1}
+            return generate
+        item = {"id": "x", "question": "Q", "choices": ["a", "b", "c", "d"], "correct_answer": "A"}
+        generators = {key: generator(key) for key in ("small", "large")}
+        response = routed_generate(item, RandomRouter(1, 42), generators)
+        self.assertEqual(calls, ["small"])
+        self.assertEqual(response["selected_model"], "small")
+
+    def test_random_pass_reset_preserves_route_sequence(self):
+        sequences = []
+        for repetition in range(3):
+            router = RandomRouter(.5, 42)
+            sequences.append([router.route("Q").selected_model for _ in range(20)])
+        self.assertEqual(sequences[0], sequences[1])
+        self.assertEqual(sequences[1], sequences[2])
+
     def test_sync_and_parser_are_inside_correct_boundaries(self):
         events = []
         times = iter([1., 1.025])
