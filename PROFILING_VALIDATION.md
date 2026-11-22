@@ -155,3 +155,38 @@ probability is not matched to a learned policy, and the length threshold was
 not selected on validation. Learned-artifact GPU validation and final comparisons
 remain pending. Dingwen can use benchmark.py --router learned with his trusted
 artifact once generated; install both profiling and learned dependency files.
+
+## Learned artifact integration check
+
+Dingwen supplied 500 TRAIN labels, their metadata, a trained router.joblib,
+environment information and artifact checksums. All supplied file checksums
+were verified. Label IDs, prompts, subjects, references and correctness were
+checked against the official training data/shared evaluator: 316/500 correct,
+100% parse rate. This is label-generation accuracy, not router performance.
+
+The supplied artifact was loaded in Colab with the routed benchmark and the
+same 20 TRAIN questions. Its configured threshold was 0.5, not a frozen
+validation-selected threshold. Results across three passes:
+
+| Mean E2E (ms) | Across-pass SD (ms) | Small fraction | Accuracy | Parse rate | Mean router time (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 77.0644 | 7.6814 | 90% | 55% | 100% | 0.932246 |
+
+Peak allocated memory was 9316755456 bytes with both models resident.
+Saved metrics and evaluation reports were recomputed from request logs. The
+recorded artifact hash matches Dingwen's checksum, all routing decisions obey
+the saved score/threshold rule, and scores/routes agree across passes. This
+audit checks saved decisions, not an independent local recomputation of sklearn
+probabilities. W&B offline recording completed. TRAIN examples were used in
+fitting, so these results cannot establish generalization or choose a threshold.
+
+Artifact SHA256:
+`7beb6c6e14421f6faffcf47dcc4cb9d4bbe7d723a8178d9ee79d058251303451`
+
+Result ZIP SHA256:
+`8eca691801e677b23445c28ddf1722389fb2050dfba8c8495fb48ea144494408`
+
+Checked raw files: ignored runs/learned_profiling_verified/.
+Next: Dingwen selects/freezes the threshold using validation, with profiling
+support from Sirun; then compare frozen policies and matched random controls
+on held-out test using the agreed hardware, residency and timing settings.
