@@ -13,6 +13,25 @@ from time import perf_counter
 from model_api import (MODEL_IDS, GENERATION_SETTINGS, SYSTEM_PROMPT, TEST_QUESTIONS,
                        NOTEBOOK_SHA256, load_model, generate_answer, format_question)
 from evaluation import build_prompt, parse_answer, evaluate_accuracy
+from routing import RandomRouter, PromptLengthRouter
+
+
+def make_router(args):
+    if args.router == "random":
+        return RandomRouter(args.small_probability, args.seed)
+    if args.router == "length":
+        return PromptLengthRouter(args.threshold)
+    from learned_router import LearnedRouter
+    return LearnedRouter.load(args.router_artifact)
+
+
+def routed_generate(item, router, generators):
+    prompt = build_prompt(item)
+    decision = router.route(prompt)
+    response = generators[decision.selected_model](item)
+    return dict(response, selected_model=decision.selected_model,
+                router_latency_ms=decision.router_latency_ms,
+                router_score=decision.score, router_metadata=decision.metadata)
 
 
 def percentile(values, q):
@@ -52,7 +71,7 @@ def measure(item, generate, sync, parser=parse_answer, clock=perf_counter):
     sync()
     parsed = parser(response["raw_answer"])
     elapsed = (clock() - start) * 1000
-    return {
+    record = {
         "question_id": item["id"],
         "e2e_ms": elapsed,
         "raw_output": response["raw_answer"],
@@ -62,6 +81,10 @@ def measure(item, generate, sync, parser=parse_answer, clock=perf_counter):
         "input_tokens": response["input_tokens"],
         "output_tokens": response["output_tokens"],
     }
+    for key in ("selected_model", "router_latency_ms", "router_score", "router_metadata"):
+        if key in response:
+            record[key] = response[key]
+    return record
 
 
 def validate(questions):
@@ -91,7 +114,12 @@ def git_output(*args):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--model", choices=["small", "large"], required=True)
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--model", choices=["small", "large"])
+    mode.add_argument("--router", choices=["random", "length", "learned"])
+    cli.add_argument("--small-probability", type=float, default=0.5)
+    cli.add_argument("--threshold", type=float)
+    cli.add_argument("--router-artifact", type=Path)
     cli.add_argument("--residency", choices=["single", "both"], default="single")
     cli.add_argument("--questions", type=Path)
     cli.add_argument("--warmup", type=int, default=10)
@@ -102,6 +130,17 @@ def main():
     cli.add_argument("--wandb-project", default="hpml-efficient-llm-routing")
     cli.add_argument("--wandb-entity")
     args = cli.parse_args()
+    if args.router_artifact and args.router != "learned":
+        cli.error("--router-artifact is only for learned routing")
+    if args.router == "length" and args.threshold is None:
+        cli.error("Length router requires --threshold")
+    if args.router == "learned" and args.router_artifact is None:
+        cli.error("Learned router requires --router-artifact")
+    if args.router != "length" and args.threshold is not None:
+        cli.error("--threshold is only for length; learned threshold comes from artifact")
+    if args.router:
+        args.residency = "both"
+        router = make_router(args)
     if args.warmup < 1 or args.repetitions != 3:
         cli.error("Use at least one warm-up and exactly 3 repetitions")
     if args.questions:
@@ -131,6 +170,16 @@ def main():
                                   for name in ("benchmark.py", "model_api.py", "routing.py", "evaluation.py")},
                 "hardware": {}, "software": {"python": platform.python_version(), "platform": platform.platform()},
                 "wandb_mode": args.wandb_mode}
+    manifest.update(router=args.router, small_probability=args.small_probability,
+                    threshold=getattr(router, "threshold", args.threshold) if args.router else None,
+                    router_rng="reset to seed before each measured pass; warm-up uses separate instance",
+                    timing_scope="CPU wall time: prompt/features/routing when enabled, generation, trailing CUDA sync and parsing; loading/logging excluded")
+    if args.router_artifact:
+        manifest["router_artifact_sha256"] = hashlib.sha256(args.router_artifact.read_bytes()).hexdigest()
+        manifest["router_training_metadata"] = router.training_metadata
+    if args.router:
+        manifest["source_sha256"]["learned_router.py" if args.router == "learned" else "routing.py"] = hashlib.sha256(
+            Path(__file__).with_name("learned_router.py" if args.router == "learned" else "routing.py").read_bytes()).hexdigest()
     manifest_path = args.output / "manifest.json"
     write_json(manifest_path, manifest)
     try:
@@ -174,13 +223,27 @@ def main():
         for key in models:
             for index in range(args.warmup):
                 generate_answer(questions[index % len(questions)], *models[key])
+        generators = {}
+        for key in models:
+            def call_model(item, key=key):
+                return generate_answer(item, *models[key])
+            generators[key] = call_model
+        if args.router:
+            # Prime feature extraction without consuming the measured router's RNG.
+            warmup_router = make_router(args)
+            for index in range(args.warmup):
+                warmup_router.route(build_prompt(questions[index % len(questions)]))
         sync()
         write_json(manifest_path, manifest)
         repetitions = []
         def generate(item):
+            if args.router:
+                return routed_generate(item, router, generators)
             return generate_answer(item, *models[args.model])
 
         for repetition in range(1, args.repetitions + 1):
+            if args.router:
+                router = make_router(args)
             sync()
             torch.cuda.reset_peak_memory_stats(0)
             records = []
@@ -191,6 +254,9 @@ def main():
             accuracy_report = evaluate_accuracy(questions, records)
             metrics["accuracy"] = accuracy_report["accuracy"]
             metrics["parse_rate"] = accuracy_report["parse_rate"]
+            if args.router:
+                metrics["small_fraction"] = sum(r["selected_model"] == "small" for r in records) / len(records)
+                metrics["router_latency_mean_ms"] = statistics.mean(r["router_latency_ms"] for r in records)
             metrics.update(repetition=repetition,
                            peak_allocated_bytes=torch.cuda.max_memory_allocated(0),
                            peak_reserved_bytes=torch.cuda.max_memory_reserved(0))
@@ -209,6 +275,10 @@ def main():
             summary[name + "_mean"] = statistics.mean(values)
             summary[name + "_std"] = statistics.stdev(values)
         summary["peak_allocated_bytes_max"] = max(r["peak_allocated_bytes"] for r in repetitions)
+        if args.router:
+            for name in ("small_fraction", "router_latency_mean_ms"):
+                summary[name + "_mean"] = statistics.mean(r[name] for r in repetitions)
+                summary[name + "_std"] = statistics.stdev(r[name] for r in repetitions)
         summary["peak_reserved_bytes_max"] = max(r["peak_reserved_bytes"] for r in repetitions)
         write_json(args.output / "summary.json", summary)
         manifest["status"] = "completed"

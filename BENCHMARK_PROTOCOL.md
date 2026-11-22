@@ -1,5 +1,40 @@
 # Sirun: profiling protocol v1 (development)
 
+## Routed profiling
+
+The same benchmark.py now accepts --router random, length or learned instead of
+--model. Routed runs force both models to remain resident. It reuses the existing
+router classes and unchanged model generator; each request routes once and calls
+one selected model. The outer request timer includes prompt building, feature
+extraction, routing, generation, trailing CUDA synchronization and shared parsing.
+router_latency_ms is the router's own feature/prediction timer; it excludes prompt
+building. No standalone generation-only timer is claimed.
+
+Each loaded model gets ten LLM warm-ups. Router feature extraction gets ten
+separate untimed warm-ups without extra LLM calls. A fresh router is created before
+each measured pass, resetting random routing to the same seed and ordered route
+sequence. Loading the learned artifact is outside request timing. This isolates
+timing variation across repeats; three passes are not three random-policy seeds.
+For random-policy uncertainty, run separate experiments with explicit seeds.
+
+```bash
+python benchmark.py --router random --small-probability 0.5 --seed 42 --questions train_check_20.json --output runs/random_train_check_001 --wandb-mode offline
+python benchmark.py --router length --threshold 40 --questions train_check_20.json --output runs/length_train_check_001 --wandb-mode offline
+python benchmark.py --router learned --router-artifact runs/learned_router/router.joblib --questions train_check_20.json --output runs/learned_train_check_001 --wandb-mode offline
+```
+
+Install requirements-profiling.txt for random/length; also install
+requirements-learned.txt for learned mode. Artifact thresholds cannot be
+overridden here. Dingwen retains ownership of validation selection/freezing.
+The example length threshold and random probability are development settings,
+not validation-selected or matched controls. Keep held-out test unused until
+settings are frozen. GPU validation of this routed extension is pending.
+
+Request logs retain selected model, router score/metadata and router latency.
+Pass/aggregate metrics add small_fraction and router_latency_mean_ms.
+W&B logs only after measured passes. Existing run_routed.py remains a smoke
+runner, with zero warm-ups and one pass; use benchmark.py for profiling.
+
 ## Status and ownership
 
 The shared evaluation interface is now integrated and has passed GPU checks
