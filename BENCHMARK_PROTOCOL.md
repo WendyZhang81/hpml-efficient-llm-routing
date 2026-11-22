@@ -29,7 +29,8 @@ overridden here. Dingwen retains ownership of validation selection/freezing.
 The example length threshold and random probability are development settings,
 not validation-selected or matched controls. Keep held-out test unused until
 settings are frozen. Random/length GPU integration checks passed on 20 train
-questions; learned-artifact GPU validation is still pending.
+questions. Learned-artifact loading and profiling also passed on the same TRAIN
+subset at the initial threshold 0.5; threshold selection remains pending.
 
 Request logs retain selected model, router score/metadata and router latency.
 Pass/aggregate metrics add small_fraction and router_latency_mean_ms.
