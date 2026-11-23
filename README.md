@@ -1,12 +1,46 @@
 # Efficient LLM Routing Between Small and Large Models
 
-## Development profiling (Sirun)
+## Project goal and current status
 
-See [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md) for the proposed shared
+Reduce mean end-to-end inference latency relative to Always-Large while keeping
+accuracy drop within 3 percentage points. This is an experimental target, not
+a guarantee across datasets or hardware.
+
+The fixed MMLU subsets contain 500 train, 200 validation and 500 held-out test
+questions, cover 57 subjects and use seed 42. Fixed splits, shared evaluation,
+router integration, learned-router training and validation threshold selection
+are complete. The validation-selected threshold is frozen at **0.70**. Held-out
+final evaluation is complete; see [final results](results/final_test_002.md) for
+measurements, provenance and limitations.
+
+TRAIN alone fits the router; VALIDATION selects the threshold. Held-out TEST
+never changes the frozen threshold or fitted model. Raw `runs/` and large
+experiment artifacts are intentionally not tracked.
+
+## Documentation navigation
+
+- [Baseline/model source](llm_routing_baselines.ipynb) and [GPU smoke validation](GPU_SMOKE.md).
+- [MMLU splits and shared evaluation](MMLU_EVALUATION.md).
+- [Learned-router training and persistence](LEARNED_ROUTER.md).
+- [Benchmark protocol](BENCHMARK_PROTOCOL.md) and [profiling validation](PROFILING_VALIDATION.md).
+- [Validation selection and freezing](THRESHOLD_SWEEP.md).
+- [Held-out final results](results/final_test_002.md).
+- [Colab smoke instructions](COLAB.md).
+
+For the full CPU suite and learned/profiling workflows, install:
+
+```bash
+python3 -m pip install -r requirements-learned.txt -r requirements-profiling.txt
+```
+
+## Profiling (Sirun)
+
+See [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md) for the shared
 measurement contract and `benchmark.py` usage. This adds three-pass profiling
-and optional W&B logging; formal MMLU evaluation integration is still pending.
+and optional W&B logging; shared MMLU evaluation and routed profiling are integrated.
 See [PROFILING_VALIDATION.md](PROFILING_VALIDATION.md) for the checked Colab T4
-development runs and remaining integration work.
+development validation and provenance. W&B offline logging is documented; no
+online dashboard URL is provided here.
 
 Router Design & Integration (Dingwen Zhang), integrated with Chenyan Zhao's
 tracked team model notebook from origin/main commit `0f7eb4f`.
@@ -44,8 +78,8 @@ and `torch_dtype` otherwise. Tokenizers are loaded with
 message, `format_question`, and `apply_chat_template`. It processes one item at
 a time (batch size 1), uses greedy decoding (`do_sample=False`, `num_beams=1`)
 and `max_new_tokens=8`. No model setting was modified during integration.
-The official notebook has no answer parser or formal MMLU evaluation module;
-`routing.parse_answer` remains the conservative provisional parser.
+The official notebook supplies model inference; shared evaluation is in
+`evaluation.py`, which reuses the canonical `routing.parse_answer`.
 
 ## Files and commands
 
@@ -118,10 +152,9 @@ code or tests, and is excluded from the new upload zip. `smoke_results/` and
 and included. Its saved outputs are cleared only in the distributable zip;
 its source cells are unchanged and the local tracked notebook remains untouched.
 
-No learned router, formal split, accuracy aggregate, speedup or plot was added.
-Stage 1 integration and T4 smoke validation are complete. Await Mingyang's
-official split/evaluation interface and Sirun's profiling protocol. No next-stage
-experiments are part of this closeout.
+The fixed splits, shared evaluation and profiling are integrated. Training labels,
+validation selection artifacts and the frozen router remain outside Git; their
+absence from the tracked tree is intentional, not a pending implementation.
 
 ## Dingwen Stage 2: learned routing code
 
@@ -129,5 +162,6 @@ experiments are part of this closeout.
 TF-IDF + Logistic Regression router, provenance checks and persistence. Install
 `requirements-learned.txt` before running the expanded CPU suite. The existing
 routed CLI supports `--router learned --router-artifact PATH` without a second
-inference pipeline. No real labels, final threshold, held-out scoring or formal
-performance results have been produced by this code change.
+inference pipeline. Real 500-question TRAIN label generation and router training
+are complete. Threshold 0.70 was selected using validation only and frozen before
+the held-out evaluation. See the selection workflow and final results linked above.

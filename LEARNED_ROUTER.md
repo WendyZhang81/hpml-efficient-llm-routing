@@ -1,9 +1,11 @@
 # Dingwen: TRAIN labels and learned correctness router
 
 This stage adds TRAIN-only label generation and a TF-IDF + Logistic Regression
-router. It does not select a final routing threshold, score held-out data, run
-formal latency experiments or change teammates' modules. The profiling protocol
-is not yet on main; validation sweeps remain deferred.
+router. Routed profiling is integrated in main, and validation threshold selection
+is complete. The selected/frozen threshold is **0.70**. Selection and freezing
+are implemented separately in [THRESHOLD_SWEEP.md](THRESHOLD_SWEEP.md), without
+refitting this router. Held-out evaluation results are in
+[results/final_test_002.md](results/final_test_002.md).
 
 ## Installation and CPU verification
 
@@ -17,7 +19,7 @@ scikit-learn 1.7.2 and adds joblib. Stage 1 random/length routing does not impor
 scikit-learn. Tests train only on explicitly synthetic fixtures in temporary
 folders; they do not generate real labels or fit a router on official questions.
 
-## Real TRAIN label generation (CUDA, not run during this change)
+## Real TRAIN label generation (CUDA; completed, reproduction command below)
 
 ```bash
 python3 training_labels.py --output runs/router_labels/train_labels.jsonl --seed 42
@@ -55,8 +57,9 @@ python3 learned_router.py --labels runs/router_labels/train_labels.jsonl \
   --output runs/learned_router/router.joblib --seed 42 --threshold 0.5
 ```
 
-0.5 is an initial configured threshold, not a validation-selected or final
-latency/accuracy operating point. Fitting requires both label classes and fails
+0.5 in this training command is only an initial configured threshold. The
+subsequent validation-selected frozen artifact uses 0.70; do not substitute the
+initial training artifact for the frozen artifact in final comparisons. Fitting requires both label classes and fails
 without a fallback classifier if either class is missing.
 
 `LearnedRouter.fit` accepts a verified label envelope, not arbitrary text arrays
@@ -104,14 +107,14 @@ pipeline, model loader, formatter, parser or accuracy evaluator was added.
 ## Split/phase contract
 
 - TRAIN only: small-model training labels, TF-IDF fitting, classifier fitting.
-- VALIDATION only: future threshold selection, after shared profiling is ready.
-- TEST only: future final scoring after freezing the router/threshold.
+- VALIDATION only: threshold selection, completed with frozen threshold 0.70.
+- TEST only: final scoring after freezing the router/threshold, now completed.
 
-No threshold selector, sweep or final-scoring command is implemented here.
-The configurable threshold is not evidence that it was selected on validation.
-The shared evaluator remains unchanged and general-purpose; do not call it on
-held-out test predictions while developing this router. This stage neither
-reads test/validation examples for fitting nor runs final held-out scoring.
+This training module does not select thresholds or score held-out data. Use the
+separate validation workflow linked above for reproduction of selection/freezing
+and the shared benchmark for evaluation. Keep 0.70 frozen: held-out outcomes
+must never change the threshold or trigger refitting. The shared evaluator is
+unchanged; validation/test examples are never used to fit this router.
 
 References: [TF-IDF](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html),
 [Logistic Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html).
