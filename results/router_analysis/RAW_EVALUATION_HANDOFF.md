@@ -1,6 +1,6 @@
 # Team-Only Raw Evaluation Handoff
 
-Committed aggregates support direct reuse of the seven figures, summary tables, subject results and existing paired comparisons. They do **not** contain request IDs or individual predictions. Further evaluation needs `dingwen_router_evaluation_handoff_20261213.zip`, supplied through team-only storage rather than GitHub.
+Committed aggregates support direct reuse of the seven figures, summary tables, subject results and existing paired comparisons. They do **not** contain request IDs or individual predictions. Further evaluation needs [the complete evaluation ZIP](../../documents/experiment_artifacts/dingwen_router_evaluation_handoff_20261213.zip?raw=true), now available on this private feature branch. [Archive inventory, original ZIP downloads and verification instructions](../../documents/experiment_artifacts/README.md) include exact sizes and [SHA256 checksums](../../documents/experiment_artifacts/SHA256SUMS.txt). Keep the archives within authorized team access.
 
 ## Contents
 
