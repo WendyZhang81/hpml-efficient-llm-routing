@@ -1,0 +1,46 @@
+% IEEE report section snippet, not a standalone document.
+% Requires the parent report's normal IEEE document class. No new packages required.
+% Attribution: statistical/subject/routing analyses reused from Dingwen's router_analysis.
+\section{Evaluation}
+\subsection{Dataset and Protocol}
+We evaluate on fixed CAIS MMLU subsets of 500 training, 200 validation, and 500 held-out test questions, each covering 57 subjects. Sampling uses seed 42 and dataset revision \texttt{c30699e8356da336a370243923dbaf21066bb9fe}. Training and validation use the original dev/validation pool; test uses the original test split. Normalized question text and ordered choices identify duplicates; conflicting references and cross-split duplicates are removed. Training/test have 8--9 questions per subject; validation has 3--5. Results apply to this subset, not full MMLU.
+
+All policies share the formatter, system instruction, chat template, and evaluator. The parser accepts a single uppercase A--D, optionally with a period and surrounding whitespace; invalid outputs count as wrong. Missing/duplicate predictions and reference mismatches are rejected. Only training data fit TF-IDF and logistic regression. Validation minimizes latency among candidates within three percentage points of Always-Large accuracy; threshold 0.70 is frozen before test. Random uses validation-fixed $p_{\mathrm{small}}=0.075$ and seeds 42/43/44.
+
+\subsection{Experimental Setup}
+All final policies use Tesla T4, Qwen2.5-1.5B/3B-Instruct, FP16, batch size 1, greedy decoding, one beam, and \texttt{max\_new\_tokens=8}. Both models remain resident. Each receives ten generation warm-ups; routed runs also receive ten feature warm-ups. Three measured passes use the identical 500 questions. The stack is Python 3.13.16, PyTorch 2.14.1+cu130, CUDA runtime 13.0, Transformers 4.57.6, Accelerate 1.12.0, and W\&B 0.28.1. Input lengths vary by question after the chat template; no fixed context cap or truncation is specified by the generator, and no measured token range is asserted here.
+
+CUDA-synchronized end-to-end (E2E) timing includes formatting, features/routing where applicable, tokenization, generation, decoding, trailing synchronization, and parsing. Loading and logging are excluded. W\&B logging occurs offline after measurement.
+
+\begin{table*}[t]
+\centering
+\caption{Fixed 500-question held-out subset. All policies use the setup above. Latency uncertainty is sample SD across three pass means, not a confidence interval. P95 is the mean of pass-specific P95s. Memory is maximum allocated memory across passes, including both resident models.}
+\label{tab:final-evaluation}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+Policy & Accuracy (\%) & Mean E2E $\pm$ SD (ms) & P95 (ms) & Requests/s & Peak GiB & Small (\%) \\
+\hline
+Always Small & 58.20 & 74.205 $\pm$ 0.354 & 100.919 & 13.476 & 8.724 & 100.0 \\
+Always Large & 66.60 & 114.403 $\pm$ 4.269 & 178.094 & 8.749 & 8.748 & 0.0 \\
+Learned & 66.80 & 108.279 $\pm$ 5.022 & 147.984 & 9.249 & 8.724 & 8.2 \\
+Random (42) & 66.40 & 112.588 $\pm$ 1.183 & 183.713 & 8.883 & 8.748 & 7.0 \\
+Random (43) & 66.00 & 113.814 $\pm$ 2.125 & 181.510 & 8.788 & 8.748 & 7.6 \\
+Random (44) & 66.40 & 112.833 $\pm$ 2.122 & 185.907 & 8.865 & 8.748 & 10.8 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Accuracy and Statistical Analysis}
+Learned answers 334/500 questions correctly versus 333/500 for Always Large. Reusing the team's paired analysis, both are correct on 329 and wrong on 162; Learned has five exclusive wins and four losses. The two-sided exact McNemar test gives $p=1.000$. A conservative paired-difference interval is $[-1.968,+2.357]$ percentage points. It combines separate 97.5\% Clopper--Pearson win/loss intervals with a Bonferroni bound. These results do not establish accuracy improvement or equivalence. Exchangeable paired sampling is a modeling assumption; small subject counts and possible dependence limit broader interpretation.
+
+Learned exceeds the three random policies by 0.4, 0.8, and 0.4 percentage points; exact McNemar $p$-values are 0.8036, 0.4545, and 0.8318. These exploratory comparisons are not multiplicity-adjusted. Repeats and seeds share the same questions and do not increase the independent accuracy sample size.
+
+\subsection{Subject and Error Analysis}
+Small is selected for 41/500 questions (8.2\%), across 19 subjects. The remaining 38 subjects have identical Learned/Large accuracy. High School US History has 7/9 Small selections and Learned/Large correct counts of 7/9 versus 9/9; High School World History has 6/9 selections and 8/9 versus 7/9; Logical Fallacies has 5/9 selections and 7/9 versus 8/9. With only 8--9 examples per subject, these are descriptive patterns.
+
+Of 41 Small selections, 33 are correct (80.49\%). Relative to Large, five gain a correct answer and four lose one; four fail under both models. Large is selected on 258 questions that Small answers correctly, including 41 Small-only-correct cases. These retrospective fixed-model comparisons indicate conservative coverage and missed opportunities; they do not measure objective difficulty or establish causal error mechanisms.
+
+\subsection{Performance and Scope}
+Learned's observed mean latency is 5.35\% lower than Always Large. Sequential policy runs and Colab variability limit causal and stable speedup claims. Validation is slower for Learned (101.625 versus 99.301\,ms under its matched protocol), so speedup is not consistent across phases. Similar memory reflects both-model residency. Random routing budgets differ on test. Prompt-Length is implemented but absent from the final comparison. Original manifests retain their development labels; this evaluation does not retroactively relabel them.
+

@@ -1,0 +1,65 @@
+{
+  "scope": "Curated branch aggregates; no raw-log audit, refit, GPU run, or new CI endpoint computation",
+  "subject_rows": 57,
+  "unique_questions_from_subject_denominators": 500,
+  "correct_counts": {
+    "always_small": 291,
+    "always_large": 333,
+    "learned": 334
+  },
+  "learned_small_count": 41,
+  "subjects_with_small_routing": 19,
+  "paired_exact_mcnemar_checks": [
+    {
+      "comparator": "always_large",
+      "published_p": 1,
+      "recomputed_p": 1
+    },
+    {
+      "comparator": "random_seed_42",
+      "published_p": 0.803619384765625,
+      "recomputed_p": 0.803619384765625
+    },
+    {
+      "comparator": "random_seed_43",
+      "published_p": 0.454498291015625,
+      "recomputed_p": 0.454498291015625
+    },
+    {
+      "comparator": "random_seed_44",
+      "published_p": 0.8318119049072266,
+      "recomputed_p": 0.8318119049072266
+    }
+  ],
+  "confidence_interval_endpoints": "Reused from Dingwen; method inspected; not independently recomputed",
+  "prior_cpu_suite": "73 tests reported by source provenance; not rerun",
+  "no_online_wandb_verification": true,
+  "source_payload_checksums_matched": 39,
+  "split_checks": [
+    {
+      "per_subject_min": 8.0,
+      "split": "train",
+      "per_subject_max": 9.0,
+      "subjects": 57,
+      "sha256_verified": true,
+      "rows": 500
+    },
+    {
+      "per_subject_min": 3.0,
+      "split": "validation",
+      "per_subject_max": 5.0,
+      "subjects": 57,
+      "sha256_verified": true,
+      "rows": 200
+    },
+    {
+      "per_subject_min": 8.0,
+      "split": "test",
+      "per_subject_max": 9.0,
+      "subjects": 57,
+      "sha256_verified": true,
+      "rows": 500
+    }
+  ],
+  "normalized_question_and_choices_overlap": 0
+}
