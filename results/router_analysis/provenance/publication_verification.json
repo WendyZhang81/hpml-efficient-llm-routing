@@ -1,0 +1,16 @@
+{
+  "base_origin_main": "8d60099d7c0879714fff6c3e47f4748285c30eaa",
+  "full_cpu_suite": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "portable_raw_audit": "16 runs verified using explicit shared-handoff paths",
+  "csv_comparison": "Values match verified source and portable raw re-audit; copied CSV line endings normalized to LF for Git",
+  "figure_reproduction": "all seven PNGs reproduced byte-for-byte; committed original PNG/PDF pairs unchanged",
+  "report_regeneration": "all three English report documents reproduced byte-for-byte",
+  "no_local_absolute_paths": true,
+  "no_raw_logs_or_model_artifacts_committed": true,
+  "shared_implementation_changes": false
+}
