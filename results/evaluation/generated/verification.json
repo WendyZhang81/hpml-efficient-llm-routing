@@ -1,0 +1,27 @@
+{
+  "question_count": 500,
+  "subject_count": 57,
+  "correct_counts": {
+    "always_small": 291,
+    "always_large": 333,
+    "learned": 334,
+    "random_seed_42": 332,
+    "random_seed_43": 330,
+    "random_seed_44": 332
+  },
+  "learned_small_count": 41,
+  "exact_pvalues": {
+    "always_large": 1.0,
+    "random_seed_42": 0.803619384765625,
+    "random_seed_43": 0.454498291015625,
+    "random_seed_44": 0.8318119049072266
+  },
+  "confidence_intervals": "Reused endpoints; not independently recomputed",
+  "scope": "Curated aggregate validation; no raw audit, training, GPU run or online W&B access",
+  "input_sha256": {
+    "final_test_metrics.csv": "b20cb6805ee43fb2ae1bea16ed47beb66318d1041ac0f8c497edc35181ac2386",
+    "paired_accuracy_comparisons.csv": "b44a622eadbbad45f5815abf1a8946f466ea679c3038340028f5457f5c2650d8",
+    "routing_breakdown.csv": "6160a092916a1572fbd445a4944ee1ed2027305ce4dfcffcccc3af98dfc2ce53",
+    "subject_metrics.csv": "1034e0d9053bf0000c0b16b95c49c87d54732db8a4f39e13f5bef7a693784f27"
+  }
+}
