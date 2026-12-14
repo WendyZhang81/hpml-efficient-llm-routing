@@ -9,7 +9,7 @@
 
 ## Team Information
 
-- **Team ID:** TODO — all members: confirm the signup-sheet ID; do not guess it.
+- **Team ID:** **31** (confirmed by Dingwen).
 - **Members and README review responsibilities:**
   - **Chenyan Zhao (cz3000, GitHub: TODO — Chenyan):** motivation, model implementation, and baseline review.
   - **Dingwen Zhang (dz2616, GitHub: [@WendyZhang81](https://github.com/WendyZhang81)):** router design/integration, training, threshold selection, and routing analysis.
@@ -32,8 +32,8 @@ Each member must review and finalize their own 2–4 sentence statement, naming 
 | GitHub repository | [hpml-efficient-llm-routing](https://github.com/WendyZhang81/hpml-efficient-llm-routing) — currently private when checked for this README update | All: make public by the deadline and verify logged-out access |
 | Working README | [README on dingwen/final-router-analysis](https://github.com/WendyZhang81/hpml-efficient-llm-routing/blob/dingwen/final-router-analysis/README.md) | All: review on this branch; coordinate final integration into main |
 | Experiment-tracking dashboard | [Recorded learned run](https://wandb.ai/ml5554-columbia-university/hpml-efficient-llm-routing/runs/c8emniiv) — real archived source URL; current public access and coverage of all runs are not verified | Mingyang: add the final public comparison view and verify access |
-| Final report | TODO — all: add `deliverables/Team<ID>_HPML_Final_Report.pdf` after the reviewed PDF is ready | All |
-| Final presentation | TODO — all: add `deliverables/Team<ID>_HPML_Final_Presentation.pptx` or `.pdf` | All |
+| Final report | TODO — all: add `deliverables/Team31_HPML_Final_Report.pdf` after the reviewed PDF is ready | All |
+| Final presentation | TODO — all: add `deliverables/Team31_HPML_Final_Presentation.pptx` or `.pdf` | All |
 
 The report and presentation in `deliverables/` must be identical to the files uploaded to CourseWorks. One member submits for the whole team. The repository-root README is part of the GitHub deliverable, not a separate individual CourseWorks upload.
 
@@ -273,14 +273,14 @@ Sources and detailed counts: [router analysis](results/router_analysis/router_fi
 
 **Project license:** TODO — all: choose and add the project LICENSE. Do not label the project MIT/Apache/BSD before the team adopts that license. Third-party MMLU notices accompanying the archives are in [THIRD_PARTY_NOTICES.md](documents/experiment_artifacts/THIRD_PARTY_NOTICES.md); these do not establish the project's own license.
 
-**Citation — draft, Team ID pending:**
+**Citation — Team 31:**
 
 ```bibtex
 @misc{hpml2026efficientrouting,
   title = {Efficient LLM Routing Between Small and Large Models},
   author = {Zhao, Chenyan and Zhang, Dingwen and Li, Mingyang and Wang, Sirun},
   year = {2026},
-  note = {COMS 6998 HPML Fall 2026 Final Project; Team ID pending},
+  note = {COMS 6998 HPML Fall 2026 Final Project; Team 31},
   url = {https://github.com/WendyZhang81/hpml-efficient-llm-routing}
 }
 ```
@@ -293,6 +293,7 @@ Sources and detailed counts: [router analysis](results/router_analysis/router_fi
 - [ ] Mingyang: data/evaluation/statistics review, unified tables, public dashboard/tags, account and contribution statement.
 - [ ] Sirun: actual profiler evidence/bottleneck, timing/memory explanation, pinned environment/commands, account and contribution statement.
 - [ ] Dingwen: review personal contribution, router text/figures and complete actual AI-use inventory.
-- [ ] All: Team ID, final report/presentation in `deliverables/`, project LICENSE, required repo organization and reproducibility checks.
+- [x] All: Team ID confirmed as **31**.
+- [ ] All: final report/presentation in `deliverables/`, project LICENSE, required repo organization and reproducibility checks.
 - [ ] All: truthful combined AI disclosure in README and report appendix; review the latest instructor announcement.
 - [ ] All: coordinate branch integration; verify public GitHub/dashboard access and identical CourseWorks/deliverables files before the deadline.
