@@ -1,5 +1,9 @@
 # Efficient LLM Routing Between Small and Large Models
 
+## Submission Links
+
+- [Experiment-tracking dashboard (public)](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA)
+
 ## Project goal and current status
 
 Reduce mean end-to-end inference latency relative to Always-Large while keeping
@@ -164,4 +168,4 @@ TF-IDF + Logistic Regression router, provenance checks and persistence. Install
 routed CLI supports `--router learned --router-artifact PATH` without a second
 inference pipeline. Real 500-question TRAIN label generation and router training
 are complete. Threshold 0.70 was selected using validation only and frozen before
-the held-out evaluation. See the selection workflow and final results linked above.
+the held-out evaluation. The six final evaluation runs were logged offline during measurement and are available in the public dashboard linked above.
