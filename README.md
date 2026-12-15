@@ -26,7 +26,7 @@ experiment artifacts are intentionally not tracked.
 - [Baseline/model source](llm_routing_baselines.ipynb) and [GPU smoke validation](GPU_SMOKE.md).
 - [MMLU splits and shared evaluation](MMLU_EVALUATION.md).
 - [Learned-router training and persistence](LEARNED_ROUTER.md).
-- [Benchmark protocol](BENCHMARK_PROTOCOL.md) and [profiling validation](PROFILING_VALIDATION.md).
+- [Benchmark protocol](BENCHMARK_PROTOCOL.md), [profiling validation](PROFILING_VALIDATION.md), and [T4 stage latency breakdown](profiling/README.md).
 - [Validation selection and freezing](THRESHOLD_SWEEP.md).
 - [Held-out final results](results/final_test_002.md).
 - [Colab smoke instructions](COLAB.md).
@@ -43,8 +43,10 @@ See [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md) for the shared
 measurement contract and `benchmark.py` usage. This adds three-pass profiling
 and optional W&B logging; shared MMLU evaluation and routed profiling are integrated.
 See [PROFILING_VALIDATION.md](PROFILING_VALIDATION.md) for the checked Colab T4
-development validation and provenance. W&B offline logging is documented; no
-online dashboard URL is provided here.
+development validation and provenance, and [profiling/README.md](profiling/README.md)
+for the 100-question T4 stage-level latency breakdown (generation accounts for
+97.7% of learned-policy request time, with 1.050 ms routing including prompt formatting).
+W&B offline logging is documented; no online dashboard URL is provided here.
 
 Router Design & Integration (Dingwen Zhang), integrated with Chenyan Zhao's
 tracked team model notebook from origin/main commit `0f7eb4f`.
