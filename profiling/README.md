@@ -39,3 +39,19 @@ We also sampled `nvidia-smi` at 0.2 s intervals across the same 100 test questio
 - `Always Large`: 76.19% mean GPU util (92.0% max), 67.81% mean memory util, 9.153 req/s
 - `Learned`: 75.69% mean GPU util (95.0% max), 66.69% mean memory util, 9.583 req/s
 - `Always Small`: 57.44% mean GPU util (79.0% max), 49.47% mean memory util, 12.847 req/s
+
+### Reproduction
+
+```bash
+python3 -m profiling.gpu_util_check /path/to/frozen_router.joblib \
+  --limit 100 \
+  --output runs/gpu_util_repro \
+  --wandb-mode offline
+```
+
+This diagnostic uses both models resident on the GPU, 10 warm-up
+requests per model, and one measured pass per policy. It is separate
+from the 500-question held-out evaluation.
+
+The GPU utilization results are also available in the
+[W&B final evaluation report](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA).
