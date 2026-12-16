@@ -1,0 +1,59 @@
+{
+  "description": "Recorded final_test_002 settings; reuse the frozen router without retraining or threshold selection.",
+  "model_ids": {
+    "small": "Qwen/Qwen2.5-1.5B-Instruct",
+    "large": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "generation_settings": {
+    "max_new_tokens": 8,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "dtype": "float16",
+  "batch_size": 1,
+  "questions": "data/mmlu_test.json",
+  "questions_sha256": "c0fd307ee64bb6df40d276ddd131e50201eb4358bef2830e8e052481d7b95434",
+  "residency": "both",
+  "warmup": 10,
+  "repetitions": 3,
+  "wandb_mode": "offline",
+  "frozen_router": {
+    "threshold": 0.7,
+    "sha256": "857d36bdf7166a9d79ab4b93bcc1e23991eca15b82fa65732ddce3ea027b1864"
+  },
+  "policies": [
+    {
+      "name": "always_small",
+      "model": "small",
+      "seed": 42
+    },
+    {
+      "name": "always_large",
+      "model": "large",
+      "seed": 42
+    },
+    {
+      "name": "learned",
+      "router": "learned",
+      "seed": 42
+    },
+    {
+      "name": "random_seed_42",
+      "router": "random",
+      "small_probability": 0.075,
+      "seed": 42
+    },
+    {
+      "name": "random_seed_43",
+      "router": "random",
+      "small_probability": 0.075,
+      "seed": 43
+    },
+    {
+      "name": "random_seed_44",
+      "router": "random",
+      "small_probability": 0.075,
+      "seed": 44
+    }
+  ]
+}
