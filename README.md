@@ -472,7 +472,7 @@ Each member should confirm any additional use, affected files, and checks perfor
 
 ## 10. License and Citation
 
-**License.** The repository license is pending team confirmation and addition of `LICENSE`.
+**License.** This project is licensed under the [MIT License](LICENSE).
 
 ```bibtex
 @misc{team31hpml2026,
