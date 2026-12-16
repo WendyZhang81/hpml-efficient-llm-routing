@@ -1,0 +1,4 @@
+policy,questions,total_s,mean_latency_ms,throughput_req_s,peak_allocated_gb,samples,gpu_util_mean_pct,gpu_util_max_pct,mem_util_mean_pct
+large,100,10.925,109.251,9.153,8.695,47,76.19,92.0,67.81
+learned,100,10.435,104.347,9.583,8.695,45,75.69,95.0,66.69
+small,100,7.784,77.841,12.847,8.68,34,57.44,79.0,49.47

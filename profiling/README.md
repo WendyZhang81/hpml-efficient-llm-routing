@@ -31,3 +31,11 @@ Use a fresh output directory. The script refuses to overwrite runs/stage_results
 - Benchmark source cf1caeb. Both models stay on the GPU in FP16. Batch size is 1 with greedy decoding capped at 8 new tokens. Each model gets 10 warm-ups and one output parity check. Three passes rotate policy order.
 - Prepare covers chat formatting and generation settings. Transfer and generation include CUDA synchronization. Decode and parse includes output conversion. Loading and file writes are excluded.
 - We recorded one separate trace per policy on the first question to avoid profiler overhead in the table. Open runs/stage_results/large.json, learned.json and small.json in a trace viewer. The matching text files list the top operators. Raw traces stay local.
+
+## GPU utilization check
+
+We also sampled `nvidia-smi` at 0.2 s intervals across the same 100 test questions using [gpu_util_check.py](gpu_util_check.py) (see [gpu_util_summary.csv](gpu_util_summary.csv) and [gpu_util_samples.csv](gpu_util_samples.csv)):
+
+- `Always Large`: 76.19% mean GPU util (92.0% max), 67.81% mean memory util, 9.153 req/s
+- `Learned`: 75.69% mean GPU util (95.0% max), 66.69% mean memory util, 9.583 req/s
+- `Always Small`: 57.44% mean GPU util (79.0% max), 49.47% mean memory util, 12.847 req/s
