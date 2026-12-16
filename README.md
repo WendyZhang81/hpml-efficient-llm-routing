@@ -9,7 +9,7 @@
 - **Team ID:** 31
 - **Members:**
  - Chenyan Zhao (cz3000, GitHub: [@Celinovaya](https://github.com/Celinovaya)) — Qwen model setup, shared inference infrastructure, baseline evaluation, and performance analysis.
-  - Sirun Wang (sw4249, Github:@wangsirun2000-cyber)benchmark protocol, profiling, and T4 stage-level latency breakdown.
+  - Sirun Wang (sw4249, GitHub: [@wangsirun2000-cyber](https://github.com/wangsirun2000-cyber)) — benchmark protocol, profiling, T4 stage-level latency breakdown, and GPU utilization checks.
   - Dingwen Zhang (dz2616, GitHub: [@WendyZhang81](https://github.com/WendyZhang81)) — router design, integration, and validation threshold selection
   - Mingyang Li (ml5554, GitHub: @limingy233): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
 
@@ -22,7 +22,7 @@
 
 - **Chenyan Zhao:** I implemented the core Qwen2.5-1.5B and Qwen2.5-3B model infrastructure, including FP16 GPU loading, tokenizer configuration, prompt formatting, deterministic generation, and environment validation (`llm_routing_baselines.ipynb`). My notebook provides the official model implementation reused through `model_api.py`, supporting both fixed-model baselines and the team's routed inference pipeline. I conducted controlled baseline experiments on 200 MMLU validation questions using a Tesla T4, with 10 warm-up requests and three measured passes per model, recording accuracy, inference latency, and peak allocated GPU memory (`results/validation_baselines.md`, PR #5). I quantified the accuracy–latency–memory trade-offs, cross-checked the final benchmark results, and contributed to the model methodology and baseline performance analysis in the final report.
 
-Sirun will add his own contribution statement.
+- **Sirun Wang:** I designed the shared measurement and profiling protocol (`BENCHMARK_PROTOCOL.md`, `PROFILING_VALIDATION.md`) and implemented `benchmark.py` with CUDA-synchronized latency timers, warm-up passes, peak GPU memory tracking, and W&B logging. I ran and verified the supplemental 100-question Tesla T4 stage-level profiling (`profiling/stage_profile.py`, `profiling/verify_stages.py`, `profiling/README.md`), showing that generation accounts for 97.7% of learned-policy request time, and added T4 GPU utilization sampling (`profiling/gpu_util_check.py`, `profiling/gpu_util_summary.csv`). I also wrote the profiling, performance breakdown, and profiling-limits sections of the final report and prepared the baseline and profiling slides.
 
 ## Submission Links
 
