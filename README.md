@@ -48,8 +48,12 @@ final evaluation is complete; see [final results](results/final_test_002.md) for
 measurements, provenance and limitations.
 
 TRAIN alone fits the router; VALIDATION selects the threshold. Held-out TEST
-never changes the frozen threshold or fitted model. Raw `runs/` and large
-experiment artifacts are intentionally not tracked.
+never changes the frozen threshold or fitted model. Extracted `runs/` directories
+remain ignored. The verified experiment ZIPs, frozen router, training lineage,
+and raw evaluation handoff are tracked on public `main` under
+[`documents/experiment_artifacts/`](documents/experiment_artifacts/README.md);
+curated tables, figures, and offline analysis scripts are in
+[`results/router_analysis/`](results/router_analysis/README.md).
 
 ## 2. Model and Setup
 
@@ -217,8 +221,10 @@ and included. Its saved outputs are cleared only in the distributable zip;
 its source cells are unchanged and the local tracked notebook remains untouched.
 
 The fixed splits, shared evaluation and profiling are integrated. Training labels,
-validation selection artifacts and the frozen router remain outside Git; their
-absence from the tracked tree is intentional, not a pending implementation.
+validation selection records, the frozen router and raw evaluation logs are
+available in the tracked [experiment archives](documents/experiment_artifacts/README.md)
+on public `main`. Extracted working directories remain local; use the commands
+below to unpack the frozen router without retraining or threshold selection.
 
 ## 6. How to Reproduce
 
@@ -243,10 +249,47 @@ python3 prepare_mmlu.py
 
 ### 6.3 Baseline and Optimized Runs
 
-Start with an existing, trusted `frozen_router.joblib` from the team handoff. If you need to regenerate the router, follow [TRAIN labeling and fitting](LEARNED_ROUTER.md), then [validation selection and freezing](THRESHOLD_SWEEP.md). The reported learned run used the validation-selected **0.70** threshold. No public artifact URL is recorded in the current README.
+Use the published [frozen-router ZIP](documents/experiment_artifacts/dingwen_frozen_router_handoff.zip?raw=true), which contains `frozen_router.joblib` and its selection/provenance records at the archive root. A current clone of public `main` already includes this ZIP. Its threshold is the validation-selected **0.70** used for the reported held-out run; no retraining or threshold selection is needed to reuse it.
+
+Run the following blocks in the **same Bash shell from the repository root**. If the ZIP is absent from your checkout, the first block downloads the public copy. It verifies the archive SHA256 before extraction, uses a fresh ignored directory under `runs/`, then verifies the extracted files against the archive's internal checksums and the frozen-router SHA256 recorded in the final analysis. These preparation steps require Python 3, `unzip`, and `curl` only if a download is needed; they do not load models or require a GPU.
 
 ```bash
-frozen_router_path=/path/to/frozen_router.joblib
+set -e
+router_archive=documents/experiment_artifacts/dingwen_frozen_router_handoff.zip
+if [ ! -f "$router_archive" ]; then
+  mkdir -p documents/experiment_artifacts
+  curl --fail --location --output "$router_archive" \
+    https://raw.githubusercontent.com/WendyZhang81/hpml-efficient-llm-routing/main/documents/experiment_artifacts/dingwen_frozen_router_handoff.zip
+fi
+python3 - "$router_archive" <<'PY_VERIFY_ARCHIVE'
+import hashlib, sys
+from pathlib import Path
+expected = "ed9dd9165caa614511423e8c4725e7bd1174287df6b6666293e617f1ab49513c"
+if hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != expected:
+    raise SystemExit("Frozen-router ZIP checksum mismatch; stop here.")
+print("Frozen-router ZIP checksum verified.")
+PY_VERIFY_ARCHIVE
+mkdir -p runs
+router_handoff_dir=$(mktemp -d runs/frozen_router.XXXXXX)
+unzip -q "$router_archive" -d "$router_handoff_dir"
+frozen_router_path="$router_handoff_dir/frozen_router.joblib"
+python3 - "$router_handoff_dir" <<'PY_VERIFY_ROUTER'
+import hashlib, json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for name, expected in json.loads((root / "SHA256SUMS.json").read_text()).items():
+    if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+        raise SystemExit("Extracted file checksum mismatch: " + name)
+expected = "857d36bdf7166a9d79ab4b93bcc1e23991eca15b82fa65732ddce3ea027b1864"
+if hashlib.sha256((root / "frozen_router.joblib").read_bytes()).hexdigest() != expected:
+    raise SystemExit("Frozen-router checksum mismatch; stop here.")
+print("Frozen router and handoff files verified:", root / "frozen_router.joblib")
+PY_VERIFY_ROUTER
+```
+
+The `frozen_router_path` variable now points to the extracted artifact. The following benchmark commands require the CUDA environment and dependencies described above. If you intentionally need to regenerate the router instead, follow [TRAIN labeling and fitting](LEARNED_ROUTER.md), then [validation selection and freezing](THRESHOLD_SWEEP.md).
+
+```bash
 python3 benchmark.py --model large --residency both \
   --questions data/mmlu_test.json --warmup 10 --repetitions 3 --seed 42 \
   --output runs/repro_always_large --wandb-mode offline
