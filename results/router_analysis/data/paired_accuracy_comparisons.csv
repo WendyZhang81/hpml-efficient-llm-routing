@@ -1,0 +1,5 @@
+first,second,n,first_only_correct,second_only_correct,both_correct,both_wrong,accuracy_difference,exact_mcnemar_p,ci95_low,ci95_high,ci_method
+learned,always_large,500,5,4,329,162,0.002,1.0,-0.019680132407972967,0.023568728568699515,Conservative >=95% paired-difference interval: Bonferroni combination of two 97.5% Clopper-Pearson intervals
+learned,random_seed_42,500,9,7,325,159,0.004,0.803619384765625,-0.023664777435883085,0.0315257095474407,Conservative >=95% paired-difference interval: Bonferroni combination of two 97.5% Clopper-Pearson intervals
+learned,random_seed_43,500,10,6,324,160,0.008,0.454498291015625,-0.01959216287630865,0.0353103071256425,Conservative >=95% paired-difference interval: Bonferroni combination of two 97.5% Clopper-Pearson intervals
+learned,random_seed_44,500,12,10,322,156,0.004,0.8318119049072266,-0.02781187365599139,0.03570046616835493,Conservative >=95% paired-difference interval: Bonferroni combination of two 97.5% Clopper-Pearson intervals

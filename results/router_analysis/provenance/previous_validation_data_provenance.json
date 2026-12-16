@@ -1,0 +1,21 @@
+{
+  "source_url": "https://wandb.ai/ml5554-columbia-university/hpml-efficient-llm-routing/runs/c8emniiv",
+  "source_snapshot_sha256": "fc1881cab49c4ca75065c4c9f507eff65263d5b59e727365e273029b93cc8655",
+  "retrieved_at_utc": "2026-12-12T01:37:35.050942+00:00",
+  "local_raw_measurement_crosscheck": "MISSING",
+  "data_origin": "Existing W&B learned-run selection metadata; not rerun measurements",
+  "always_large_validation_accuracy": 0.645,
+  "minimum_validation_accuracy": 0.615,
+  "selected_threshold": 0.7,
+  "constraint_satisfying_thresholds": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "missing_metrics": [
+    "candidate across-pass SDs",
+    "same-sweep baseline latency and other performance metrics"
+  ],
+  "aggregation": "Per-pass latency, P95, throughput and router means averaged over three passes; memory is maximum.",
+  "baseline_latency_in_figures": "None; no single-residency control mixed into these figures."
+}

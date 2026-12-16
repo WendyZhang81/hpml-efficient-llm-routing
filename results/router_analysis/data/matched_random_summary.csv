@@ -1,0 +1,4 @@
+policy,seed,correct,accuracy,small_count,small_fraction,small_selected_correct,small_selected_wrong,mean_latency_ms,latency_pass_sd_ms
+random_seed_42,42,332,0.664,35,0.07,19,16,112.58769503866763,1.182981363167388
+random_seed_43,43,330,0.66,38,0.076,22,16,113.81366247666786,2.125427714048022
+random_seed_44,44,332,0.664,54,0.108,34,20,112.83319734266782,2.1218397330725307
