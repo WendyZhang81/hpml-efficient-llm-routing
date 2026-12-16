@@ -11,7 +11,7 @@
   - Chenyan Zhao — Qwen model setup and baseline infrastructure
   - Sirun Wang — benchmark protocol, profiling, and T4 stage measurements
   - Dingwen Zhang — router design, integration, and validation threshold selection
-  - Mingyang Li — MMLU data, shared evaluation, final results, and W&B reporting
+  - Mingyang Li (ml5554, GitHub: @limingy233): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
 
 Member UNIs and GitHub handles are pending team confirmation.
 
