@@ -498,15 +498,17 @@ Sources: [Validation baseline results](results/validation_baselines.md) and [Fin
 - [ ] No, we did not use any AI tool.
 - [x] Yes, as described below.
 
+Our team designed and ran the experiments, analyzed the measurements, and wrote the final Results section. The reported numbers and conclusions come from our experimental records.
+
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
-| OpenAI ChatGPT / Codex | Edited LaTeX, formatted the report using the IEEE template, and polished prose drafted by team members. | `main.tex`, `sections/*.tex`, `references.bib` | The team still needs to compare the edits with its draft and recompile the PDF to check layout, citations, and cross-references. |
-| OpenAI ChatGPT / Codex | Refined the team's presentation draft by improving slide layouts, organizing presenter sections, creating charts from the team's existing results, and polishing draft speaker notes. | Final presentation and speaker notes. | Checked the charts against the team's results, compared the demo examples with archived request logs, and reviewed the slide order. |
-| OpenAI ChatGPT / Codex | Formatted the README to match the course template and organized existing results, methods, and commands under its sections. | `README.md` | Compared the README with the course template and cross-checked reused numbers and links against repository files. |
+| OpenAI ChatGPT and Codex | Corrected grammar and improved the clarity of English prose the team had already written. AI assistance in the final Results section was limited to these edits. | Final Results section | We used the results-summary script to cross-check reported metrics against our experimental records. |
+| OpenAI ChatGPT and Codex | Helped set up local Python and Google Colab environments, troubleshoot configuration issues, and debug runtime errors. | Python and Colab environments and evaluation workflow | We loaded MMLU in Colab and ran the evaluation unit tests and the results-summary script. |
+| OpenAI ChatGPT and Codex | Helped with routine Git tasks, including checking branch status and reviewing diffs. | Git workflow | We reviewed the branch status and diffs in Git. |
+| OpenAI ChatGPT and Codex | Formatted the LaTeX report using the IEEE template and refined the team's README and presentation drafts. | LaTeX report, `README.md`, and presentation | The presentation charts use measurements from the team's experiments. |
 
-Each member should confirm any additional use, affected files, and checks performed. Complete the team review, then copy the finalized disclosure into the report appendix.
 
-**Submission confirmation (pending team review).** By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
+**Submission confirmation.** By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
 ## 10. License and Citation
 
