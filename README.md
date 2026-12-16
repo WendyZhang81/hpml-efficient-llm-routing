@@ -8,12 +8,11 @@
 
 - **Team ID:** 31
 - **Members:**
-  - Chenyan Zhao — Qwen model setup and baseline infrastructure
+ - Chenyan Zhao (cz3000, GitHub: [@Celinovaya](https://github.com/Celinovaya)) — Qwen model setup, shared inference infrastructure, baseline evaluation, and performance analysis.
   - Sirun Wang (sw4249, Github:@wangsirun2000-cyber)benchmark protocol, profiling, and T4 stage-level latency breakdown.
   - Dingwen Zhang (dz2616, GitHub: [@WendyZhang81](https://github.com/WendyZhang81)) — router design, integration, and validation threshold selection
   - Mingyang Li (ml5554, GitHub: @limingy233): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
 
-Chenyan’s and Sirun’s UNIs and GitHub handles are pending team confirmation.
 
 ### Contribution Statements
 
@@ -21,7 +20,9 @@ Chenyan’s and Sirun’s UNIs and GitHub handles are pending team confirmation.
 
 - **Dingwen Zhang:** I implemented and integrated the TF-IDF logistic regression router with the team’s model APIs, including TRAIN-only label generation, artifact persistence, and routing provenance checks (`learned_router.py`, `training_labels.py`, `routing.py`). I implemented the validation threshold sweep and documented the validation-selected threshold of 0.70 and the frozen-router handoff (`threshold_sweep.py`, `THRESHOLD_SWEEP.md`). I analyzed routing decisions, validation-matched random-policy comparisons, paired accuracy statistics, and subject-level results using the archived experiment outputs (`results/router_analysis/`). I prepared the corresponding figures, reproducible offline analysis scripts, and checksum-verified experiment archives for team reuse (`documents/experiment_artifacts/`).
 
-Chenyan and Sirun will each add their own 2–4 sentence contribution statement.
+- **Chenyan Zhao:** I implemented the core Qwen2.5-1.5B and Qwen2.5-3B model infrastructure, including FP16 GPU loading, tokenizer configuration, prompt formatting, deterministic generation, and environment validation (`llm_routing_baselines.ipynb`). My notebook provides the official model implementation reused through `model_api.py`, supporting both fixed-model baselines and the team's routed inference pipeline. I conducted controlled baseline experiments on 200 MMLU validation questions using a Tesla T4, with 10 warm-up requests and three measured passes per model, recording accuracy, inference latency, and peak allocated GPU memory (`results/validation_baselines.md`, PR #5). I quantified the accuracy–latency–memory trade-offs, cross-checked the final benchmark results, and contributed to the model methodology and baseline performance analysis in the final report.
+
+Sirun will add his own contribution statement.
 
 ## Submission Links
 
@@ -413,6 +414,28 @@ See [the evaluation README](results/evaluation/README.md) for inputs and outputs
 Check anonymous access and the displayed run tags before submission.
 
 ## 8. Correctness, Trade-offs and Observations
+
+### Baseline Performance Analysis (Chenyan Zhao)
+
+Both Qwen models were evaluated separately on the same 200 MMLU validation questions using a Tesla T4, with 10 warm-up requests and three measured passes per model.
+
+| Metric | Qwen2.5-1.5B | Qwen2.5-3B |
+| --- | ---: | ---: |
+| Correct answers | 114/200 | 129/200 |
+| Accuracy | 57.0% | 64.5% |
+| Mean latency | 68.43 ms | 100.78 ms |
+| Peak allocated GPU memory | 2.93 GiB | 5.82 GiB |
+
+**Key findings:**
+
+- **Accuracy:** The larger model achieved a 7.5 percentage-point accuracy advantage.
+- **Latency:** The smaller model achieved 32.1% lower mean latency.
+- **Memory efficiency:** The smaller model used 49.7% less peak allocated GPU memory in separate-model runs.
+- **Held-out evaluation:** Always-Small achieved 58.2% accuracy and 74.205 ms mean latency, compared with 66.6% and 114.403 ms for Always-Large.
+- **Design implication:** These results motivate selective routing to balance accuracy and latency. The memory savings observed in separate-model runs do not directly transfer to the dual-resident routing system.
+
+Sources: [Validation baseline results](results/validation_baselines.md) and [Final held-out evaluation](results/final_test_002.md).
+### Learned Router Evaluation
 
 **Correctness and quality check.** Every policy uses the same 500 held-out question IDs and shared evaluator. Learned answered 334 correctly and Always-Large answered 333 correctly. Learned alone answered five correctly; Always-Large alone answered four correctly. The exact paired McNemar test gives `p = 1.000`. See [the paired comparison data](results/evaluation/data/paired_accuracy_comparisons.csv).
 
