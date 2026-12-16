@@ -11,7 +11,7 @@
  - Chenyan Zhao (cz3000, GitHub: [@Celinovaya](https://github.com/Celinovaya)) — Qwen model setup, shared inference infrastructure, baseline evaluation, and performance analysis.
   - Sirun Wang (sw4249, GitHub: [@wangsirun2000-cyber](https://github.com/wangsirun2000-cyber)) — benchmark protocol, profiling, T4 stage-level latency breakdown, and GPU utilization checks.
   - Dingwen Zhang (dz2616, GitHub: [@WendyZhang81](https://github.com/WendyZhang81)) — router design, integration, and validation threshold selection
-  - Mingyang Li (ml5554, GitHub: @limingy233): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
+  - Mingyang Li (ml5554, GitHub: [@limingy233](https://github.com/limingy233)): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
 
 
 ### Contribution Statements
