@@ -1,7 +1,7 @@
 # HPML Experiment Archives
 
-Team experiment inputs and the completed evaluation handoff, shared on the private
-`dingwen/final-router-analysis` branch. Every ZIP retains its original filename and
+Team experiment inputs and the completed evaluation handoff, available on public
+`main` after integration from `dingwen/final-router-analysis`. Every ZIP retains its original filename and
 bytes. No training, GPU inference, threshold changes or experiment regeneration
 was performed for this publication.
 
@@ -15,7 +15,7 @@ experiments; do not combine duplicate rows. The six original final-test ZIPs als
 retain W&B offline/debug files omitted from the prepared handoff. No extra copies
 of extracted data are committed here.
 
-All links below require repository access. Open the ZIP link and select **Download raw file**.
+All links below are publicly accessible without repository membership. Open the ZIP link and select **Download raw file**. For frozen-router download, checksum verification, extraction and the benchmark path, follow [the root README commands](../../README.md#63-baseline-and-optimized-runs).
 
 | Archive | Bytes | Purpose |
 |---|---:|---|
@@ -55,7 +55,7 @@ loading or executing them during this publication review.
 
 ## Review and provenance
 
-Repository visibility was checked as private before upload. All ten ZIPs passed
+The initial archive review took place while the repository was private; the repository and these archives are now public on `main`. The review record preserves that historical context. All ten ZIPs passed
 CRC, safe-path and size checks. Every member was scanned, including binary bytes
 and decompressed joblib payloads; nested archives were checked by signature and
 none were found. Credential/provider-token, private-key, credential-file, personal

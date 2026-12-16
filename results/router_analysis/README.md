@@ -24,7 +24,7 @@ Verified aggregates and seven figure pairs for Mingyang's Final Evaluation and I
 | subject_metrics.csv | All 57 subjects, denominators, routing and policy accuracy |
 | per_pass_metrics.csv | Validation and test timing passes, kept separate |
 
-Accuracy/fractions use [0,1], latency/overhead use ms, throughput uses requests/s, and GiB is 2^30 bytes. Standard deviations describe timing passes unless explicitly labeled across-seed. These are aggregates: they support the existing conclusions but cannot reconstruct arbitrary request-ID joins or individual errors. Download the [team-only raw handoff and original archives](../../documents/experiment_artifacts/README.md) from this private branch for those tasks.
+Accuracy/fractions use [0,1], latency/overhead use ms, throughput uses requests/s, and GiB is 2^30 bytes. Standard deviations describe timing passes unless explicitly labeled across-seed. These are aggregates: they support the existing conclusions but cannot reconstruct arbitrary request-ID joins or individual errors. Use the [public raw handoff and original archives](../../documents/experiment_artifacts/README.md) on `main` for those tasks. The [root README](../../README.md#63-baseline-and-optimized-runs) provides verified frozen-router extraction commands and the benchmark artifact path.
 
 ## Verified conclusions
 
@@ -69,4 +69,4 @@ The complete main CPU suite is `python -m unittest discover -s tests -v`; 73 tes
 
 ## Submission boundary
 
-This directory contains the curated analysis. The separately reviewed, unchanged [experiment ZIPs and evaluation handoff](../../documents/experiment_artifacts/README.md) are now shared under `documents/experiment_artifacts/` on this private feature branch. Raw logs, frozen joblib artifacts and the prepared per-question join are distributed inside those archives. Extracted working directories and newly generated joins remain local. See [RAW_EVALUATION_HANDOFF.md](RAW_EVALUATION_HANDOFF.md) for file requirements, fields, checksum checks and ID joins.
+This directory contains the curated analysis. The separately reviewed, unchanged [experiment ZIPs and evaluation handoff](../../documents/experiment_artifacts/README.md) are now available under `documents/experiment_artifacts/` on public `main`. Raw logs, frozen joblib artifacts and the prepared per-question join are distributed inside those archives. Extracted working directories and newly generated joins remain local. See [RAW_EVALUATION_HANDOFF.md](RAW_EVALUATION_HANDOFF.md) for file requirements, fields, checksum checks and ID joins.
