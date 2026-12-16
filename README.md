@@ -352,9 +352,9 @@ Check anonymous access and the displayed run tags before submission.
 
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
-| OpenAI ChatGPT / Codex | Edited LaTeX, formatted the report using the IEEE template, and polished the grammar and clarity of prose drafted by team members. | `main.tex`, `sections/*.tex`, `references.bib` | The team still needs to compare the edits with its draft and recompile the PDF to check layout, citations, and cross-references. | 
-    | OpenAI ChatGPT / Codex | Refined the team's presentation draft by improving slide layouts, organizing presenter sections, creating charts from the team's existing results, and polishing draft speaker notes. | Final presentation and speaker notes. | Checked the charts against the team's results, compared the demo examples with archived request logs, and reviewed the slide order. |
-| OpenAI ChatGPT / Codex | Formatted the README to match the course template and organized existing results, methods, and commands under its sections. | `README.md` | Compared the current README with the template and cross-checked reused numbers and links against files in the repository. |
+| OpenAI ChatGPT / Codex | Edited LaTeX, formatted the report using the IEEE template, and polished prose drafted by team members. | `main.tex`, `sections/*.tex`, `references.bib` | The team still needs to compare the edits with its draft and recompile the PDF to check layout, citations, and cross-references. |
+| OpenAI ChatGPT / Codex | Refined the team's presentation draft by improving slide layouts, organizing presenter sections, creating charts from the team's existing results, and polishing draft speaker notes. | Final presentation and speaker notes. | Checked the charts against the team's results, compared the demo examples with archived request logs, and reviewed the slide order. |
+| OpenAI ChatGPT / Codex | Formatted the README to match the course template and organized existing results, methods, and commands under its sections. | `README.md` | Compared the README with the course template and cross-checked reused numbers and links against repository files. |
 
 Each member should confirm any additional use, affected files, and checks performed. Complete the team review, then copy the finalized disclosure into the report appendix.
 
