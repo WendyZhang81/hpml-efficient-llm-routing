@@ -171,6 +171,16 @@ These results compare Always-Large and the frozen learned router on the same 500
 
 **Headline result.** On the held-out MMLU subset, the learned router had **5.35% lower observed mean latency** than Always-Large and answered **334 of 500** questions correctly versus **333 of 500**.
 
+### Supplemental GPU Utilization
+| Policy | Questions | Mean GPU Utilization | Peak GPU Utilization |
+| --- | ---: | ---: | ---: |
+| Always-Small | 100 | 57.44% | 79% |
+| Always-Large | 100 | 76.19% | 92% |
+| Learned Router | 100 | 75.69% | 95% |
+These GPU utilization measurements were collected separately on an
+NVIDIA Tesla T4 using 100 questions per policy. They are not part of
+the 500-question held-out evaluation.
+
 ## 5. Repository Structure
 
 ```text
@@ -374,6 +384,9 @@ for the 100-question T4 stage-level latency breakdown (generation accounts for
 
 See [the T4 stage reproduction commands](profiling/README.md#reproduce) for the separately synchronized 100-question profile and its validation script.
 
+Supplemental GPU utilization measurements for Always-Small,
+Always-Large, and Learned are documented in the W&B report.
+
 ### 6.6 Quickstart: Headline Result
 
 Use the following CPU command to regenerate the headline table and paired-accuracy plot from the archived summary CSVs.
@@ -388,8 +401,15 @@ See [the evaluation README](results/evaluation/README.md) for inputs and outputs
 
 - **Dashboard and saved comparison:** [HPML Final Evaluation — Efficient LLM Routing](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA)
 - **Platform:** Weights & Biases.
-- **Run grouping:** Use Always-Small and Always-Large for the fixed-model baselines and Learned for the optimized policy. The three Random runs supply routing controls.
-- **Logging:** The six held-out runs logged offline during measurement. The linked report contains the evaluation comparison. See [the profiling protocol](BENCHMARK_PROTOCOL.md) for logging settings.
+- **Run grouping:** Six held-out evaluation runs (Always-Small, Always-Large,
+  Learned, and three Random seeds) and three supplemental GPU utilization runs.
+- **System metrics:** Mean and tail latency, throughput, peak GPU memory,
+  router overhead, and GPU utilization.
+- **Hyperparameter sweep:** Validation accuracy across nine thresholds
+  from 0.10 to 0.90, with the selected threshold frozen at 0.70.
+- **Logging:** The six held-out evaluation runs were logged offline during
+  measurement. Supplemental GPU utilization measurements and validation
+  threshold-sweep results are also included in the W&B report.
 
 Check anonymous access and the displayed run tags before submission.
 
