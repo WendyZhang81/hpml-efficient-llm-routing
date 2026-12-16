@@ -189,12 +189,17 @@ These GPU utilization measurements were collected separately on an NVIDIA Tesla 
 ├── llm_routing_baselines.ipynb   # shared model implementation
 ├── model_api.py                 # model notebook import bridge
 ├── routing.py                   # router interfaces and pipeline
-├── learned_router.py           # train and persist the correctness router
-├── training_labels.py           # generate Small correctness labels
-├── threshold_sweep.py           # validation sweep and threshold freeze
+├── learned_router.py            # correctness router and persistence
+├── training_labels.py           # compatible entry point into src/hpml/
+├── threshold_sweep.py           # compatible entry point into src/hpml/
 ├── benchmark.py                 # baseline and routed benchmark
-├── prepare_mmlu.py              # regenerate the fixed data splits
+├── prepare_mmlu.py              # compatible data-preparation entry point
+├── run_routed.py                # compatible routed-inference entry point
+├── gpu_smoke.py                 # compatible CUDA smoke entry point
 ├── evaluation.py                # shared scoring
+├── configs/final_test.json      # recorded settings for all six final policies
+├── scripts/                     # CPU checks, saved-result reproduction, benchmark commands
+├── src/hpml/                    # data, training-label, threshold and runner implementations
 ├── requirements*.txt           # dependency files
 ├── data/                        # fixed MMLU subsets and manifest
 ├── profiling/                   # stage profiler, results, and figures
@@ -211,6 +216,39 @@ These GPU utilization measurements were collected separately on an NVIDIA Tesla 
 - `requirements.txt`: Colab dependencies; retains a supported preinstalled torch.
 - `tests/`: CPU tests with fake model calls, including the notebook bridge.
 - [COLAB.md](COLAB.md): upload, extract, install and run the integrated zip.
+
+### Organized entry points
+
+The five root entry points `prepare_mmlu.py`, `training_labels.py`,
+`threshold_sweep.py`, `run_routed.py` and `gpu_smoke.py` retain their existing
+commands and imports; their implementations now live in `src/hpml/`. The official
+notebook and the root `model_api.py`, `routing.py`, `evaluation.py`,
+`learned_router.py` and `benchmark.py` stay in place, preserving the source hashes
+checked by the archived final-run audit. Fixed data paths still resolve to the
+repository's `data/` directory.
+
+From the repository root:
+
+```bash
+python3 scripts/test_cpu.py
+python3 scripts/reproduce_results.py --output runs/reproduced_results_001
+python3 scripts/run_final_test.py --router-artifact "$frozen_router_path"
+```
+
+The first command runs CPU tests with mocked model calls. The second delegates
+to the existing saved-result scripts to regenerate evaluation tables, report
+text and all seven router figure pairs in a fresh directory, without GPU work
+or changes to committed results. Plotting uses the environment already documented
+in [the router-analysis README](results/router_analysis/README.md).
+
+The last command reads `configs/final_test.json` and **prints only** the six
+benchmark commands by default. Prepare `frozen_router_path` in the same shell
+using [Section 6.3](#63-baseline-and-optimized-runs). Add `--execute` only when
+intentionally running a new GPU evaluation; it is not needed to reproduce saved
+tables and figures. The config supplies dataset, residency, warm-up, repetitions,
+logging mode, seeds and routing probability. Its model, precision and decoding
+fields record the existing notebook settings; they do not override the notebook.
+Original root commands and the existing per-figure scripts remain available.
 
 ### Documentation navigation
 
