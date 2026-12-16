@@ -16,11 +16,11 @@ Generation took 97.7% of the learned policy's time. It routed 10 of 100 question
 
 ## Reproduce
 
-Run from the repository root on a T4 with PyTorch 2.14.1+cu130. Use the trusted frozen router from the team handoff (threshold 0.70). Keep it outside Git. The script checks the artifact and dataset hashes.
+Run from the repository root on a T4 with PyTorch 2.14.1+cu130. First run the frozen-router download, verification and extraction block in [the root README, Section 6.3](../README.md#63-baseline-and-optimized-runs) in the same Bash shell to set `frozen_router_path` to the verified artifact (threshold 0.70). The extracted files stay in the ignored `runs/` directory. The script checks the artifact and dataset hashes.
 
 ```bash
 python -m pip install transformers==4.57.6 accelerate==1.12.0 scikit-learn==1.7.2 pandas matplotlib
-PYTHONPATH=. python profiling/stage_profile.py /path/to/frozen_router.joblib
+PYTHONPATH=. python profiling/stage_profile.py "$frozen_router_path"
 python profiling/verify_stages.py
 ```
 
@@ -43,7 +43,7 @@ We also sampled `nvidia-smi` at 0.2 s intervals across the same 100 test questio
 ### Reproduction
 
 ```bash
-python3 -m profiling.gpu_util_check /path/to/frozen_router.joblib \
+python3 -m profiling.gpu_util_check "$frozen_router_path" \
   --limit 100 \
   --output runs/gpu_util_repro \
   --wandb-mode offline
