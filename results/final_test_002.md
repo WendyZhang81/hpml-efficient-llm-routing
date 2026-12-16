@@ -32,6 +32,14 @@ An earlier final_test_001 was interrupted by a Colab reset and its raw artifacts
 ## Archive SHA256
 
 - final_test_002_learned.zip: `0d66c144daaba1dff1b5071220d361784e2f1c63978691610101243e258be8b1`
+
+## Supplemental GPU Utilization Profiling
+
+GPU utilization measurements were collected separately from the
+500-question held-out evaluation.
+
+See the [W&B final evaluation report](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA)
+for supplemental GPU utilization measurements.
 - final_test_002_always_large.zip: `3f59adcf3a399acf6a166f137c6e45bbdb1b88a9cfc9aef44d660d94719f3ef5`
 - final_test_002_always_small.zip: `014bf9a381c90888976c27df80c7802d8c84c1ad11b2a95a44df05b13a929ea6`
 - final_test_002_random_seed_42.zip: `64b9f742a7ac75491a8727e1737bc8e0230e6238765febd627573774db6d255f`
