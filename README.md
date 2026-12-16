@@ -177,9 +177,8 @@ These results compare Always-Large and the frozen learned router on the same 500
 | Always-Small | 100 | 57.44% | 79% |
 | Always-Large | 100 | 76.19% | 92% |
 | Learned Router | 100 | 75.69% | 95% |
-These GPU utilization measurements were collected separately on an
-NVIDIA Tesla T4 using 100 questions per policy. They are not part of
-the 500-question held-out evaluation.
+
+These GPU utilization measurements were collected separately on an NVIDIA Tesla T4 using 100 questions per policy. They are not part of the 500-question held-out evaluation.
 
 ## 5. Repository Structure
 
