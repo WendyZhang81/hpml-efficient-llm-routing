@@ -1,2 +1,4 @@
 -r requirements.txt
-wandb>=0.19,<1
+wandb==0.28.1
+pandas
+matplotlib

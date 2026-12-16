@@ -238,6 +238,23 @@ For the full CPU suite and learned/profiling workflows, install:
 python3 -m pip install -r requirements-learned.txt -r requirements-profiling.txt
 ```
 
+## Recorded environment and reproduction
+
+The final T4 runs (`results/final_test_002.md` and `profiling/`) used:
+- **GPU / Runtime:** Tesla T4 (14.56 GiB), CUDA 13.0, Python 3.13.16
+- **Core packages:** `torch==2.14.1+cu130` (Colab preinstalled), `transformers==4.57.6`, `accelerate==1.12.0`, `scikit-learn==1.7.2`, `wandb==0.28.1`
+
+To reproduce the workflow end-to-end:
+1. Install pinned dependencies (`python3 -m pip install -r requirements-learned.txt -r requirements-profiling.txt`) and run CPU checks (`python3 -m unittest discover -s tests -v`).
+2. Prepare/verify splits ([MMLU_EVALUATION.md](MMLU_EVALUATION.md)) and train/freeze the router ([LEARNED_ROUTER.md](LEARNED_ROUTER.md), [THRESHOLD_SWEEP.md](THRESHOLD_SWEEP.md)), keeping `frozen_router.joblib` outside Git.
+3. Run the 3-pass `benchmark.py` evaluations for `Always-Small`, `Always-Large`, `Learned`, and `Random` (seeds 42, 43, 44) as documented in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md).
+4. Run the supplemental T4 stage and GPU utilization checks ([profiling/README.md](profiling/README.md)):
+   ```bash
+   PYTHONPATH=. python profiling/stage_profile.py /path/to/frozen_router.joblib
+   python profiling/verify_stages.py
+   PYTHONPATH=. python profiling/gpu_util_check.py /path/to/frozen_router.joblib --wandb-mode offline
+   ```
+
 ### 6.2 Data
 
 The fixed subsets already live in `data/`. To regenerate them from the pinned source, follow [MMLU_EVALUATION.md](MMLU_EVALUATION.md).
