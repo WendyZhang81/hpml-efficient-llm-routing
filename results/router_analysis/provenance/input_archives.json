@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "dingwen_frozen_router_handoff.zip",
+    "sha256": "ed9dd9165caa614511423e8c4725e7bd1174287df6b6666293e617f1ab49513c",
+    "crc": "PASS"
+  },
+  {
+    "filename": "dingwen_validation_sweep_001.zip",
+    "sha256": "28e1d8859c8f7199e89a1410273c886683a4d8bf71e4f0525ec308439d0a2e98",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_always_large.zip",
+    "sha256": "3f59adcf3a399acf6a166f137c6e45bbdb1b88a9cfc9aef44d660d94719f3ef5",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_always_small.zip",
+    "sha256": "014bf9a381c90888976c27df80c7802d8c84c1ad11b2a95a44df05b13a929ea6",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_learned.zip",
+    "sha256": "0d66c144daaba1dff1b5071220d361784e2f1c63978691610101243e258be8b1",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_random_seed_42.zip",
+    "sha256": "64b9f742a7ac75491a8727e1737bc8e0230e6238765febd627573774db6d255f",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_random_seed_43.zip",
+    "sha256": "2ede62728f1f45a5d068c03e4209614e25d3ad12e8c986a1015c510602884da5",
+    "crc": "PASS"
+  },
+  {
+    "filename": "final_test_002_random_seed_44.zip",
+    "sha256": "70ebe22f7eabfdd6a2051654d9a42a3caa9f9e9ac2b369a7688bdcb84b281f10",
+    "crc": "PASS"
+  }
+]
