@@ -9,7 +9,7 @@
 - **Team ID:** 31
 - **Members:**
   - Chenyan Zhao — Qwen model setup and baseline infrastructure
-  - Sirun Wang (sw4249, Github:[@wangsirun2000-cyber])benchmark protocol, profiling, and T4 stage-level latency breakdown.
+  - Sirun Wang (sw4249, Github:@wangsirun2000-cyber)benchmark protocol, profiling, and T4 stage-level latency breakdown.
   - Dingwen Zhang (dz2616, GitHub: [@WendyZhang81](https://github.com/WendyZhang81)) — router design, integration, and validation threshold selection
   - Mingyang Li (ml5554, GitHub: @limingy233): Prepared the reproducible MMLU splits, implemented the shared evaluation pipeline, consolidated the final benchmark results, and organized the W&B evaluation report.
 
