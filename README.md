@@ -258,11 +258,11 @@ To reproduce the workflow end-to-end:
 1. Install pinned dependencies (`python3 -m pip install -r requirements-learned.txt -r requirements-profiling.txt`) and run CPU checks (`python3 -m unittest discover -s tests -v`).
 2. Prepare/verify splits ([MMLU_EVALUATION.md](MMLU_EVALUATION.md)) and train/freeze the router ([LEARNED_ROUTER.md](LEARNED_ROUTER.md), [THRESHOLD_SWEEP.md](THRESHOLD_SWEEP.md)), keeping `frozen_router.joblib` outside Git.
 3. Run the 3-pass `benchmark.py` evaluations for `Always-Small`, `Always-Large`, `Learned`, and `Random` (seeds 42, 43, 44) as documented in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md).
-4. Run the supplemental T4 stage and GPU utilization checks ([profiling/README.md](profiling/README.md)):
+4. Run the supplemental T4 stage and GPU utilization checks ([profiling/README.md](profiling/README.md)). First run the frozen-router download, verification and extraction block in [Section 6.3](#63-baseline-and-optimized-runs) in the same Bash shell to set `frozen_router_path`:
    ```bash
-   PYTHONPATH=. python profiling/stage_profile.py /path/to/frozen_router.joblib
+   PYTHONPATH=. python profiling/stage_profile.py "$frozen_router_path"
    python profiling/verify_stages.py
-   PYTHONPATH=. python profiling/gpu_util_check.py /path/to/frozen_router.joblib --wandb-mode offline
+   PYTHONPATH=. python profiling/gpu_util_check.py "$frozen_router_path" --wandb-mode offline
    ```
 
 ### 6.2 Data
