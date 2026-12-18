@@ -30,8 +30,8 @@
 | --- | --- |
 | GitHub repository | [Project repository](https://github.com/WendyZhang81/hpml-efficient-llm-routing) |
 | Experiment-tracking dashboard (public) | [W&B final evaluation report](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA) |
-| Final report | `deliverables/Team31_HPML_Final_Report.pdf` — add the submitted PDF here |
-| Final presentation | `deliverables/Team31_HPML_Final_Presentation.pptx` — add the submitted presentation here |
+| Final report | [Final report (PDF)](deliverables/Team31_HPML_Final_Report.pdf) |
+| Final presentation | [Final presentation (PPTX)](deliverables/Team31_HPML_Final_Presentation.pptx) |
 
 The report and presentation added to `deliverables/` should match the files uploaded to CourseWorks.
 
