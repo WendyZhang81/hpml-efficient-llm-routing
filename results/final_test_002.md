@@ -23,6 +23,18 @@ Both-model residency explains the similar allocated memory. These are resident-c
 
 ## Audit and reproducibility
 
+All six archived run manifests record the same model checkpoint revisions:
+
+| Model | Hugging Face revision |
+| --- | --- |
+| Qwen/Qwen2.5-1.5B-Instruct | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
+| Qwen/Qwen2.5-3B-Instruct | `aa8e72537993ba99e69dfaafa59ed015b17504d1` |
+
+The default notebook loader resolves the model IDs without specifying a
+revision. For a revision-pinned rerun, pass the corresponding revision to
+both the model and tokenizer loaders and confirm the model revisions in
+the new benchmark manifest.
+
 All six archives were checked: matching hardware/software/data/generation settings, completed offline logging, three repetitions, shared evaluator reports recomputed from 500 question IDs, per-pass latency/throughput/accuracy recomputed, selected aggregate means checked, and random route sequences reproduced from the recorded seeds. Raw files are retained under ignored runs/final_test_002_received/.
 
 The runner retains formal_benchmark=false and a development protocol label in its manifest. This report identifies the run as the pre-agreed held-out evaluation; original manifests were preserved without retroactive edits.
@@ -32,6 +44,11 @@ An earlier final_test_001 was interrupted by a Colab reset and its raw artifacts
 ## Archive SHA256
 
 - final_test_002_learned.zip: `0d66c144daaba1dff1b5071220d361784e2f1c63978691610101243e258be8b1`
+- final_test_002_always_large.zip: `3f59adcf3a399acf6a166f137c6e45bbdb1b88a9cfc9aef44d660d94719f3ef5`
+- final_test_002_always_small.zip: `014bf9a381c90888976c27df80c7802d8c84c1ad11b2a95a44df05b13a929ea6`
+- final_test_002_random_seed_42.zip: `64b9f742a7ac75491a8727e1737bc8e0230e6238765febd627573774db6d255f`
+- final_test_002_random_seed_43.zip: `2ede62728f1f45a5d068c03e4209614e25d3ad12e8c986a1015c510602884da5`
+- final_test_002_random_seed_44.zip: `70ebe22f7eabfdd6a2051654d9a42a3caa9f9e9ac2b369a7688bdcb84b281f10`
 
 ## Supplemental GPU Utilization Profiling
 
@@ -40,8 +57,3 @@ GPU utilization measurements were collected separately from the
 
 See the [W&B final evaluation report](https://forge.coreweave.com/wandb/ml5554-columbia-university/hpml-efficient-llm-routing/reports/HPML-Final-Evaluation-Efficient-LLM-Routing--VmlldzoxODQ0MzUzOA)
 for supplemental GPU utilization measurements.
-- final_test_002_always_large.zip: `3f59adcf3a399acf6a166f137c6e45bbdb1b88a9cfc9aef44d660d94719f3ef5`
-- final_test_002_always_small.zip: `014bf9a381c90888976c27df80c7802d8c84c1ad11b2a95a44df05b13a929ea6`
-- final_test_002_random_seed_42.zip: `64b9f742a7ac75491a8727e1737bc8e0230e6238765febd627573774db6d255f`
-- final_test_002_random_seed_43.zip: `2ede62728f1f45a5d068c03e4209614e25d3ad12e8c986a1015c510602884da5`
-- final_test_002_random_seed_44.zip: `70ebe22f7eabfdd6a2051654d9a42a3caa9f9e9ac2b369a7688bdcb84b281f10`
