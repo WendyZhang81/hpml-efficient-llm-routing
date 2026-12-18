@@ -292,8 +292,18 @@ The final T4 runs (`results/final_test_002.md` and `profiling/`) used:
 - **GPU / Runtime:** Tesla T4 (14.56 GiB), CUDA 13.0, Python 3.13.16
 - **Core packages:** `torch==2.14.1+cu130` (Colab preinstalled), `transformers==4.57.6`, `accelerate==1.12.0`, `scikit-learn==1.7.2`, `wandb==0.28.1`
 
-Recorded core dependency versions are available in
+For a separate Linux CUDA environment, use the pinned
+[environment.yml](environment.yml) from the repository root:
+
+```bash
+conda env create -f environment.yml
+conda activate hpml-routing-reproduction
+```
+
+The environment uses the direct dependency versions in
 [requirements-reproduction.txt](requirements-reproduction.txt).
+For an existing Colab runtime, check that Python and CUDA-enabled PyTorch
+match the recorded versions before using those pins.
 
 Separate analysis and plotting environments are documented in
 [analysis_environment.json](results/router_analysis/provenance/analysis_environment.json).
